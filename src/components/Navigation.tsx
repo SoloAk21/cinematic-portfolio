@@ -54,8 +54,7 @@ const Navigation = () => {
   const { scrollY } = useScroll();
 
   // Enhanced scroll transforms
-  const backgroundOpacity = useTransform(scrollY, [0, 100], [0, 0.98]);
-  const blurAmount = useTransform(scrollY, [0, 100], [0, 20]);
+  const blurAmount = useTransform(scrollY, [0, 100], [0, 50]);
   const navY = useTransform(scrollY, [0, 100], [0, 0]);
   const borderOpacity = useTransform(scrollY, [0, 50], [0, 1]);
 
@@ -264,9 +263,7 @@ const Navigation = () => {
       transition={{ duration: 0.4, ease: "easeInOut" }}
       style={{
         y: navY,
-        background: isScrolled
-          ? `rgba(4, 4, 4, ${backgroundOpacity})`
-          : "transparent",
+        background: isScrolled ? "#000000" : "transparent",
         backdropFilter: isScrolled ? `blur(${blurAmount}px)` : "none",
       }}
       onMouseMove={handleMouseMove}
