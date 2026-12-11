@@ -93,7 +93,9 @@ function Player({ project, onClose }: { project: Project | null; onClose: () => 
             </button>
           </div>
           <div className={`viewer-frame frame-marks relative mx-auto w-full overflow-hidden rounded-xl bg-ink-800 ${frame}`}>
-            {project.video ? (
+            {project.video?.platform === "file" ? (
+              <video src={project.video.id} controls autoPlay playsInline className="absolute inset-0 h-full w-full bg-ink" />
+            ) : project.video ? (
               <iframe
                 src={embedUrl(project.video)}
                 title={project.title}
@@ -105,7 +107,7 @@ function Player({ project, onClose }: { project: Project | null; onClose: () => 
               <Img name={project.image} alt={`${project.title}, ${project.client}`} sizes="(min-width: 768px) 80vh, 100vw" className="absolute inset-0 h-full w-full object-contain" />
             )}
           </div>
-          <p className="viewer-bar meta text-center text-paper-mute">{project.role} · {project.category}</p>
+          <p className="viewer-bar mx-auto max-w-xl text-center text-sm text-paper-dim">{project.description}</p>
         </div>
       )}
     </dialog>
@@ -283,7 +285,6 @@ function Card({ project: p, index, featured, onOpen }: { project: Project; index
         <div className="mt-4">
           <p className="meta text-signal">{p.client}</p>
           <RollTitle text={p.title} className="display mt-1.5 text-2xl md:text-[1.65rem]" />
-          <p className="mt-2 text-sm text-paper-dim">{p.description}</p>
         </div>
       ) : (
         <div className="mt-5 grid grid-cols-[auto_1fr] gap-x-5">
@@ -293,8 +294,6 @@ function Card({ project: p, index, featured, onOpen }: { project: Project; index
               <RollTitle text={p.title} className="display text-3xl md:text-4xl" />
               <p className="meta">{p.client} · {p.category}</p>
             </div>
-            <p className="mt-3 max-w-xl text-paper-dim">{p.description}</p>
-            <p className="meta mt-4 text-paper-mute">{p.role}</p>
             {p.pdf && (
               <a href={p.pdf.url} target="_blank" rel="noopener" className="link-underline mt-4 inline-block font-mono text-micro uppercase text-signal">
                 {p.pdf.label} ↗
@@ -387,7 +386,7 @@ export default function Work() {
             </h2>
           </div>
           <p className="max-w-sm text-paper-dim md:col-span-4 md:justify-self-end" data-reveal style={{ ["--d" as string]: "120ms" }}>
-            Commercials, brand films, motion graphics and design. Hover a frame to preview it, click to watch.
+            Hover to preview. Click to watch.
           </p>
         </header>
 

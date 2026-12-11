@@ -36,7 +36,7 @@ export type Project = {
   /** A short silent loop that plays on hover (or when scrolled into view on phones). */
   preview?: string;
   /** Leave out for still graphics: they open as an image instead of a video. */
-  video?: { platform: "youtube" | "tiktok"; id: string };
+  video?: { platform: "youtube" | "tiktok" | "file"; id: string };
   pdf?: { label: string; url: string };
 };
 
@@ -135,7 +135,7 @@ export const projects: Project[] = [
     role: "Camera · Edit · Grade",
     description: "A night hyperlapse of an Addis Ababa intersection, the city turned to light trails.",
     image: "work-addis-after-dark",
-    video: { platform: "youtube", id: "YT_ADDIS" },
+    video: { platform: "file", id: "/video/addis-after-dark.mp4" },
   },
   {
     id: "enku-ask-chatgpt",
@@ -179,7 +179,7 @@ export const projects: Project[] = [
   {
     id: "gm-workshop",
     preview: "/previews/gm-workshop.mp4",
-    title: "The Workshop",
+    title: "Yewendoch Eder",
     client: "GM Furniture",
     category: "Commercials",
     format: "9:16",
@@ -187,7 +187,7 @@ export const projects: Project[] = [
     role: "Camera · Edit",
     description: "The workshop crew breaks into a dance routine on the factory floor, ending in the showroom.",
     image: "work-gm-workshop",
-    video: { platform: "youtube", id: "oeifkDal0Jk" },
+    video: { platform: "file", id: "/video/gm-workshop.mp4" },
   },
   {
     id: "showroom-showcase",
@@ -277,7 +277,7 @@ export const projects: Project[] = [
     role: "Camera · Edit · Grade",
     description: "A studio Eid greeting: flowers, sweets and a sharp suit, timed to land on the brand's festive end card.",
     image: "work-eid-mubarak",
-    video: { platform: "youtube", id: "YT_EID" },
+    video: { platform: "file", id: "/video/eid-mubarak.mp4" },
   },
   {
     id: "cherry-giveaway",
@@ -290,7 +290,7 @@ export const projects: Project[] = [
     role: "Motion",
     description: "One sofa, six colourways, cycling to the beat for a social giveaway.",
     image: "work-cherry-giveaway",
-    video: { platform: "youtube", id: "YT_CHERRY" },
+    video: { platform: "file", id: "/video/cherry-giveaway.mp4" },
   },
   {
     id: "studio-day",
@@ -303,7 +303,7 @@ export const projects: Project[] = [
     role: "Camera · Lighting",
     description: "Lighting, framing and monitor checks from a full day in the studio.",
     image: "work-studio-day",
-    video: { platform: "youtube", id: "YT_STUDIO" },
+    video: { platform: "file", id: "/video/studio-day.mp4" },
   },
   {
     id: "hadid-who-are-we",
