@@ -2,38 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import Img from "./Img";
 import { site } from "@/data/content";
 
-const FPS = 24;
-const pad = (n: number) => String(n).padStart(2, "0");
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-/** Running SMPTE-style timecode, written straight to the DOM (no React re-renders). */
-function Timecode() {
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    if (reduced()) return;
-    const start = performance.now();
-    let raf = 0;
-    let last = -1;
-    const tick = (now: number) => {
-      const frames = Math.floor(((now - start) / 1000) * FPS);
-      if (frames !== last && ref.current) {
-        last = frames;
-        const f = frames % FPS;
-        const s = Math.floor(frames / FPS);
-        ref.current.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f)}`;
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-  return (
-    <span ref={ref} className="tabular-nums">
-      00:00:00:00
-    </span>
-  );
-}
 
 /** One line of the name: letters rise in on load and widen as the pointer passes over them. */
 function NameLine({ text, className, delay }: { text: string; className?: string; delay: number }) {
@@ -45,25 +15,6 @@ function NameLine({ text, className, delay }: { text: string; className?: string
         </span>
       ))}
     </span>
-  );
-}
-
-/** Rotating circular label: "Shot · Cut · Graded" around a play button. */
-function Badge() {
-  return (
-    <a href="#work" aria-label="Watch the work" className="hero-badge group absolute z-[6] grid place-items-center rounded-full bg-signal text-ink">
-      <svg viewBox="0 0 120 120" className="hero-badge-ring absolute inset-0 h-full w-full" aria-hidden>
-        <defs>
-          <path id="badge-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
-        </defs>
-        <text className="fill-current font-mono text-[10.5px] uppercase tracking-[0.32em]">
-          <textPath href="#badge-circle">Shot · Cut · Graded · Shot · Cut · Graded ·</textPath>
-        </text>
-      </svg>
-      <svg aria-hidden width="16" height="18" viewBox="0 0 10 12" fill="currentColor" className="relative translate-x-[2px] transition-transform duration-500 group-hover:scale-125">
-        <path d="M0 0l10 6-10 6z" />
-      </svg>
-    </a>
   );
 }
 
@@ -124,22 +75,8 @@ function Portrait({ open }: { open: boolean }) {
             </div>
           </div>
           <span aria-hidden className="hero-portrait-shade absolute inset-0" />
-          <span aria-hidden className="hero-scan absolute inset-x-0 top-0 h-px bg-signal/70" />
-          <div aria-hidden className="meta absolute left-4 top-4 flex items-center gap-2 text-paper">
-            <span className="rec-dot h-1.5 w-1.5 rounded-full bg-[#ff3b30]" /> Cam A · 85mm
-          </div>
-          <div aria-hidden className="meta absolute bottom-4 right-4 hidden text-right text-paper/80 md:block">
-            f/1.8 · ISO 400
-            <br />
-            <span className="text-signal">{site.location}</span>
-          </div>
         </div>
-        <span aria-hidden className="hero-reticle">
-          <span className="hero-reticle-label meta">AF · Locked</span>
-        </span>
-        <span aria-hidden className="hero-corners pointer-events-none absolute -inset-3" />
       </div>
-      <Badge />
     </div>
   );
 }
@@ -194,25 +131,6 @@ export default function Hero() {
       aria-label="Introduction"
       className={`hero letterbox grain relative flex min-h-[100svh] flex-col overflow-hidden bg-ink-900 ${open ? "is-open" : ""}`}
     >
-      {/* Atmosphere: a warm key from the right, falling off to black */}
-      <div aria-hidden className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_72%_45%,rgba(252,203,0,0.13),transparent_70%)]" />
-        <div className="hero-grid absolute inset-0 opacity-[0.07]" />
-      </div>
-
-      {/* Viewfinder overlay */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-4 bottom-[5vh] top-[calc(5vh+4.5rem)] z-[3] md:inset-x-10 xl:inset-x-16">
-        <span className="absolute left-0 top-0 h-6 w-6 border-l border-t border-paper/30" />
-        <span className="absolute right-0 top-0 h-6 w-6 border-r border-t border-paper/30" />
-        <span className="absolute bottom-0 left-0 h-6 w-6 border-b border-l border-paper/30" />
-        <span className="absolute bottom-0 right-0 h-6 w-6 border-b border-r border-paper/30" />
-        <div className="meta absolute left-4 top-4 flex items-center gap-2 text-paper md:left-6 md:top-5">
-          <span className="rec-dot h-2 w-2 rounded-full bg-[#ff3b30]" />
-          REC <Timecode />
-        </div>
-        <div className="meta absolute right-4 top-4 hidden text-right sm:block md:right-6 md:top-5">4K · 24P · 1/48</div>
-      </div>
-
       <div className="container relative z-[4] my-auto grid items-center gap-0 pb-[9vh] pt-28 md:grid-cols-12 md:gap-8 md:pt-36">
         {/* Name */}
         <div className="relative z-[5] order-2 -mt-28 md:order-1 md:col-span-7 md:mt-0">
@@ -243,10 +161,6 @@ export default function Hero() {
         </div>
       </div>
 
-      <a href="#work" aria-label="Scroll to the work" className="hero-fade meta absolute bottom-[calc(5vh+1rem)] left-1/2 z-[4] hidden -translate-x-1/2 flex-col items-center gap-3 text-paper-mute md:flex" style={{ ["--d" as string]: "1300ms" }}>
-        Scroll
-        <span className="hero-scroll-line block h-10 w-px overflow-hidden bg-paper/15" />
-      </a>
     </section>
   );
 }

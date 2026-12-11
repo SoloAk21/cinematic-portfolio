@@ -12,7 +12,6 @@ export default function BehindTheScenes() {
               The work <span className="font-serif font-normal normal-case italic text-signal" style={{ fontStretch: "100%" }}>behind</span> the work
             </h2>
           </div>
-          <p className="meta" data-reveal>Camera report</p>
         </header>
 
         <ul className="grid gap-6 md:grid-cols-3">
@@ -30,7 +29,6 @@ export default function BehindTheScenes() {
                 <figcaption className="mt-5">
                   <div className="flex items-baseline justify-between">
                     <h3 className="display text-3xl">{b.title}</h3>
-                    <span className="meta text-signal">Roll {String(i + 1).padStart(2, "0")}</span>
                   </div>
                   <dl className="mt-4 grid gap-px overflow-hidden rounded-md border border-line bg-line" style={{ gridTemplateColumns: `repeat(${b.specs.length}, minmax(0, 1fr))` }}>
                     {b.specs.map(([k, v]) => (
