@@ -20,11 +20,14 @@ export const socials: Social[] = [
   { label: "WhatsApp", handle: "+251 92 034 8215", url: "https://wa.me/251920348215" },
 ];
 
+export const categories = ["Commercials", "Brand films", "Motion graphics", "Cinematic & BTS"] as const;
+export type Category = (typeof categories)[number];
+
 export type Project = {
   id: string;
   title: string;
   client: string;
-  category: "Commercial" | "Documentary" | "Promotional";
+  category: Category;
   format: "16:9" | "9:16";
   duration: string;
   role: string;
@@ -41,16 +44,28 @@ export type ImageKey =
   | "work-generations"
   | "work-giveaway"
   | "work-showroom"
+  | "work-enku-ask-chatgpt"
+  | "work-enku-cupping-experience"
+  | "work-enku-lab-services"
+  | "work-gm-workshop"
+  | "work-print-memories"
+  | "work-taptap-send"
+  | "work-nardi-sales-first"
+  | "work-nigus-logo-reveal"
+  | "work-addis-after-dark"
+  | "work-melkam-addis-amet"
+  | "work-street-setup"
   | "bts-set"
   | "bts-grade"
   | "bts-aerial";
 
+// Order matters: within each category, the first landscape film is the featured one.
 export const projects: Project[] = [
   {
     id: "generations-of-comfort",
     title: "Generations of Comfort",
     client: "GM Furniture",
-    category: "Commercial",
+    category: "Commercials",
     format: "16:9",
     duration: "01:30",
     role: "Camera · Edit · Grade",
@@ -61,22 +76,10 @@ export const projects: Project[] = [
     pdf: { label: "Read the creative proposal", url: "/generations-proposal.pdf" },
   },
   {
-    id: "showroom-showcase",
-    title: "Showroom Showcase",
-    client: "GM Furniture",
-    category: "Commercial",
-    format: "9:16",
-    duration: "00:45",
-    role: "Camera · Edit",
-    description: "A vertical walk-through of the showroom's featured pieces, made for TikTok and Reels.",
-    image: "work-showroom",
-    video: { platform: "tiktok", id: "7496900746877717766" },
-  },
-  {
     id: "company-profile",
     title: "Company Profile",
     client: "GM Furniture",
-    category: "Documentary",
+    category: "Brand films",
     format: "16:9",
     duration: "03:26",
     role: "Camera · Edit · Grade",
@@ -89,13 +92,157 @@ export const projects: Project[] = [
     id: "daily-water-giveaway",
     title: "Daily Water Giveaway",
     client: "Daily Water",
-    category: "Promotional",
+    category: "Brand films",
     format: "16:9",
     duration: "01:00",
     role: "Camera · Edit · Motion",
     description: "Event highlights from Daily Water's customer giveaway, cut for energy and shareability.",
     image: "work-giveaway",
     video: { platform: "youtube", id: "k1dxutyil98" },
+  },
+  {
+    id: "melkam-addis-amet",
+    title: "Melkam Addis Amet",
+    client: "New Year greeting",
+    category: "Brand films",
+    format: "16:9",
+    duration: "00:54",
+    role: "Camera · Edit · Grade",
+    description: "An Ethiopian New Year message filmed in studio, intercut with the families it celebrates.",
+    image: "work-melkam-addis-amet",
+    video: { platform: "youtube", id: "YT_MELKAM" },
+  },
+  {
+    id: "addis-after-dark",
+    title: "Addis After Dark",
+    client: "Personal",
+    category: "Cinematic & BTS",
+    format: "16:9",
+    duration: "00:25",
+    role: "Camera · Edit · Grade",
+    description: "A night hyperlapse of an Addis Ababa intersection, the city turned to light trails.",
+    image: "work-addis-after-dark",
+    video: { platform: "youtube", id: "YT_ADDIS" },
+  },
+  {
+    id: "enku-ask-chatgpt",
+    title: "Ask ChatGPT",
+    client: "Enku Coffee",
+    category: "Commercials",
+    format: "9:16",
+    duration: "00:19",
+    role: "Camera · Edit · Motion",
+    description: "Someone asks an AI for the best coffee lab in Addis. The answer is Enku.",
+    image: "work-enku-ask-chatgpt",
+    video: { platform: "youtube", id: "YT_ENKU_GPT" },
+  },
+  {
+    id: "enku-cupping-experience",
+    title: "Cupping Experience",
+    client: "Enku Coffee",
+    category: "Commercials",
+    format: "9:16",
+    duration: "00:20",
+    role: "Camera · Edit · Motion",
+    description: "An invitation to Enku's cupping session for professionals, roasters and coffee buyers.",
+    image: "work-enku-cupping-experience",
+    video: { platform: "youtube", id: "YT_ENKU_EVENT" },
+  },
+  {
+    id: "enku-lab-services",
+    title: "Lab Services",
+    client: "Enku Coffee",
+    category: "Commercials",
+    format: "9:16",
+    duration: "00:17",
+    role: "Camera · Edit · Motion",
+    description: "Visual inspection, moisture testing and impurity analysis, explained in seventeen seconds.",
+    image: "work-enku-lab-services",
+    video: { platform: "youtube", id: "YT_ENKU_SVC" },
+  },
+  {
+    id: "gm-workshop",
+    title: "The Workshop",
+    client: "GM Furniture",
+    category: "Commercials",
+    format: "9:16",
+    duration: "01:10",
+    role: "Camera · Edit",
+    description: "The workshop crew breaks into a dance routine on the factory floor, ending in the showroom.",
+    image: "work-gm-workshop",
+    video: { platform: "youtube", id: "YT_GM" },
+  },
+  {
+    id: "showroom-showcase",
+    title: "Showroom Showcase",
+    client: "GM Furniture",
+    category: "Commercials",
+    format: "9:16",
+    duration: "00:45",
+    role: "Camera · Edit",
+    description: "A vertical walk-through of the showroom's featured pieces, made for TikTok and Reels.",
+    image: "work-showroom",
+    video: { platform: "tiktok", id: "7496900746877717766" },
+  },
+  {
+    id: "print-memories",
+    title: "Memories in Print",
+    client: "Print studio",
+    category: "Commercials",
+    format: "9:16",
+    duration: "00:47",
+    role: "Camera · Edit",
+    description: "An old family photo, restored and printed large, presented straight off the press.",
+    image: "work-print-memories",
+    video: { platform: "youtube", id: "YT_PRINT" },
+  },
+  {
+    id: "taptap-send",
+    title: "Sent in Seconds",
+    client: "Taptap Send",
+    category: "Commercials",
+    format: "9:16",
+    duration: "01:33",
+    role: "Camera · Edit · Grade",
+    description: "A café argument settled by a transfer that lands before the bill does.",
+    image: "work-taptap-send",
+    video: { platform: "youtube", id: "YT_TAPTAP" },
+  },
+  {
+    id: "nardi-sales-first",
+    title: "Sales First",
+    client: "Nardi",
+    category: "Motion graphics",
+    format: "9:16",
+    duration: "00:18",
+    role: "Edit · Motion",
+    description: "Talking head meets animated icons: why the metric that matters in digital marketing is sales.",
+    image: "work-nardi-sales-first",
+    video: { platform: "youtube", id: "YT_NARDI" },
+  },
+  {
+    id: "nigus-logo-reveal",
+    title: "Logo Reveal",
+    client: "Nigus Media",
+    category: "Motion graphics",
+    format: "9:16",
+    duration: "00:03",
+    role: "Motion",
+    description: "A three-second animated sting for the studio's own brand.",
+    image: "work-nigus-logo-reveal",
+    video: { platform: "youtube", id: "YT_LOGO" },
+  },
+  {
+    id: "street-setup",
+    title: "Street Setup",
+    client: "Behind the scenes",
+    category: "Cinematic & BTS",
+    format: "9:16",
+    duration: "00:16",
+    role: "Camera",
+    description: "Rigging a gimbal shot on a busy Addis street before the talent walks through.",
+    image: "work-street-setup",
+    video: { platform: "youtube", id: "YT_BTS" },
   },
 ];
 
