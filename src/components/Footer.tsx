@@ -15,10 +15,10 @@ export default function Footer() {
           </div>
           <nav aria-label="Social" className="md:col-span-4">
             <p className="meta mb-3">Follow</p>
-            <ul className="grid grid-cols-2 gap-y-2">
+            <ul className="grid grid-cols-2">
               {socials.map((s) => (
                 <li key={s.label}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="link-underline text-paper-dim hover:text-paper">
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-block py-2 text-paper-dim hover:text-paper">
                     {s.label}
                   </a>
                 </li>

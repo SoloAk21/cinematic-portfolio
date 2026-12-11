@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Img from "./Img";
 import { site } from "@/data/content";
 
@@ -10,7 +10,7 @@ function NameLine({ text, className, delay }: { text: string; className?: string
   return (
     <span aria-hidden className={`hero-line block overflow-hidden ${className ?? ""}`}>
       {[...text].map((ch, i) => (
-        <span key={i} className="hero-letter inline-block" style={{ ["--d" as string]: `${delay + i * 60}ms` }}>
+        <span key={i} className="hero-letter inline-block" style={{ ["--d" as string]: `${delay + i * 45}ms` }}>
           {ch}
         </span>
       ))}
@@ -22,7 +22,7 @@ function NameLine({ text, className, delay }: { text: string; className?: string
  * Portrait lit like a set: the photo sits in shadow and a key light follows the pointer, with an
  * autofocus box locking on. On touch screens the light drifts by itself.
  */
-function Portrait({ open }: { open: boolean }) {
+function Portrait() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -66,7 +66,7 @@ function Portrait({ open }: { open: boolean }) {
 
   return (
     <div className="hero-stage relative ml-auto mr-1 w-[72%] max-w-[20rem] md:mx-auto md:w-full md:max-w-none">
-      <div ref={ref} onPointerMove={move} onPointerLeave={leave} className={`hero-portrait relative aspect-[4/5] ${open ? "is-open" : ""}`}>
+      <div ref={ref} onPointerMove={move} onPointerLeave={leave} className="hero-portrait relative aspect-[4/5]">
         <div className="hero-portrait-card absolute inset-0 overflow-hidden rounded-[1.25rem] bg-ink-800">
           <div className="hero-portrait-shot absolute inset-0">
             <Img name="portrait" alt="" sizes="(min-width: 768px) 40vw, 90vw" priority className="hero-portrait-base h-full w-full object-cover object-[50%_22%]" />
@@ -82,13 +82,7 @@ function Portrait({ open }: { open: boolean }) {
 }
 
 export default function Hero() {
-  const [open, setOpen] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setOpen(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
 
   // Letters near the pointer stretch wide (Archivo's width axis), like a lens breathing.
   useEffect(() => {
@@ -129,7 +123,7 @@ export default function Hero() {
     <section
       id="home"
       aria-label="Introduction"
-      className={`hero letterbox grain relative flex min-h-[100svh] flex-col overflow-hidden bg-ink-900 ${open ? "is-open" : ""}`}
+      className="hero letterbox grain relative flex min-h-[100svh] flex-col overflow-hidden bg-ink-900"
     >
       <div className="container relative z-[4] my-auto grid items-center gap-0 pb-[9vh] pt-28 md:grid-cols-12 md:gap-8 md:pt-36">
         {/* Name */}
@@ -137,14 +131,14 @@ export default function Hero() {
           <p className="eyebrow mb-5 hidden md:mb-8 md:block">{site.role} — {site.location}</p>
           <h1 ref={title} className="display hero-name">
             <span className="sr-only">Nigus Dawit</span>
-            <NameLine text="Nigus" delay={250} />
-            <NameLine text="Dawit" delay={450} className="text-signal" />
+            <NameLine text="Nigus" delay={80} />
+            <NameLine text="Dawit" delay={240} className="text-signal" />
           </h1>
           <p className="eyebrow mt-5 md:hidden">{site.role} — {site.location}</p>
-          <p className="hero-fade mt-6 max-w-md font-serif text-2xl italic leading-snug text-paper md:mt-8 md:text-[1.85rem]" style={{ ["--d" as string]: "900ms" }}>
+          <p className="hero-fade mt-6 max-w-md font-serif text-2xl italic leading-snug text-paper md:mt-8 md:text-[1.85rem]" style={{ ["--d" as string]: "450ms" }}>
             Stories shot, cut and graded to the frame.
           </p>
-          <div className="hero-fade mt-9 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "1050ms" }}>
+          <div className="hero-fade mt-9 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "560ms" }}>
             <a href="#work" className="btn-signal">
               <svg aria-hidden width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6z" /></svg>
               Watch the work
@@ -157,7 +151,7 @@ export default function Hero() {
 
         {/* Portrait */}
         <div className="order-1 md:order-2 md:col-span-5">
-          <Portrait open={open} />
+          <Portrait />
         </div>
       </div>
 

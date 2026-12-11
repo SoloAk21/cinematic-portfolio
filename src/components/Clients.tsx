@@ -3,7 +3,7 @@ import { clients } from "@/data/content";
 /** A paper-white board of client logos: 3 × 2 on phones, one row of 6 on desktop. */
 export default function Clients() {
   return (
-    <section aria-labelledby="clients-title" className="pb-2 pt-12 md:pb-4 md:pt-20">
+    <section aria-labelledby="clients-title" className="border-t border-line py-14 md:py-20">
       <div className="container">
         <div className="mb-6 flex items-center gap-4 md:mb-8">
           <h2 id="clients-title" className="eyebrow shrink-0">Trusted by</h2>
