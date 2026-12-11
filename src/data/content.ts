@@ -20,17 +20,21 @@ export const socials: Social[] = [
   { label: "WhatsApp", handle: "+251 92 034 8215", url: "https://wa.me/251920348215" },
 ];
 
+export const categories = ["Commercials", "Brand films", "Motion graphics", "Cinematic & BTS", "Graphic design"] as const;
+export type Category = (typeof categories)[number];
+
 export type Project = {
   id: string;
   title: string;
   client: string;
-  category: "Commercial" | "Documentary" | "Promotional";
-  format: "16:9" | "9:16";
+  category: Category;
+  format: "16:9" | "9:16" | "1:1";
   duration: string;
   role: string;
   description: string;
   image: ImageKey;
-  video: { platform: "youtube" | "tiktok"; id: string };
+  /** Leave out for still graphics: they open as an image instead of a video. */
+  video?: { platform: "youtube" | "tiktok"; id: string };
   pdf?: { label: string; url: string };
 };
 
@@ -41,16 +45,36 @@ export type ImageKey =
   | "work-generations"
   | "work-giveaway"
   | "work-showroom"
+  | "work-enku-ask-chatgpt"
+  | "work-enku-cupping-experience"
+  | "work-enku-lab-services"
+  | "work-gm-workshop"
+  | "work-print-memories"
+  | "work-taptap-send"
+  | "work-nardi-sales-first"
+  | "work-nigus-logo-reveal"
+  | "work-addis-after-dark"
+  | "work-melkam-addis-amet"
+  | "work-street-setup"
+  | "work-cherry-giveaway"
+  | "work-eid-mubarak"
+  | "work-studio-day"
+  | "design-hadid-who"
+  | "design-hadid-bts"
+  | "design-gm-roma"
+  | "design-rama-eid"
+  | "design-rama-kazanchis"
   | "bts-set"
   | "bts-grade"
   | "bts-aerial";
 
+// Order matters: within each category, the first landscape film is the featured one.
 export const projects: Project[] = [
   {
     id: "generations-of-comfort",
     title: "Generations of Comfort",
     client: "GM Furniture",
-    category: "Commercial",
+    category: "Commercials",
     format: "16:9",
     duration: "01:30",
     role: "Camera · Edit · Grade",
@@ -61,22 +85,10 @@ export const projects: Project[] = [
     pdf: { label: "Read the creative proposal", url: "/generations-proposal.pdf" },
   },
   {
-    id: "showroom-showcase",
-    title: "Showroom Showcase",
-    client: "GM Furniture",
-    category: "Commercial",
-    format: "9:16",
-    duration: "00:45",
-    role: "Camera · Edit",
-    description: "A vertical walk-through of the showroom's featured pieces, made for TikTok and Reels.",
-    image: "work-showroom",
-    video: { platform: "tiktok", id: "7496900746877717766" },
-  },
-  {
     id: "company-profile",
     title: "Company Profile",
     client: "GM Furniture",
-    category: "Documentary",
+    category: "Brand films",
     format: "16:9",
     duration: "03:26",
     role: "Camera · Edit · Grade",
@@ -89,13 +101,248 @@ export const projects: Project[] = [
     id: "daily-water-giveaway",
     title: "Daily Water Giveaway",
     client: "Daily Water",
-    category: "Promotional",
+    category: "Brand films",
     format: "16:9",
     duration: "01:00",
     role: "Camera · Edit · Motion",
     description: "Event highlights from Daily Water's customer giveaway, cut for energy and shareability.",
     image: "work-giveaway",
     video: { platform: "youtube", id: "k1dxutyil98" },
+  },
+  {
+    id: "melkam-addis-amet",
+    title: "Melkam Addis Amet",
+    client: "New Year greeting",
+    category: "Brand films",
+    format: "16:9",
+    duration: "00:54",
+    role: "Camera · Edit · Grade",
+    description: "An Ethiopian New Year message filmed in studio, intercut with the families it celebrates.",
+    image: "work-melkam-addis-amet",
+    video: { platform: "youtube", id: "FsLd_9DjF2I" },
+  },
+  {
+    id: "addis-after-dark",
+    title: "Addis After Dark",
+    client: "Personal",
+    category: "Cinematic & BTS",
+    format: "16:9",
+    duration: "00:25",
+    role: "Camera · Edit · Grade",
+    description: "A night hyperlapse of an Addis Ababa intersection, the city turned to light trails.",
+    image: "work-addis-after-dark",
+    video: { platform: "youtube", id: "YT_ADDIS" },
+  },
+  {
+    id: "enku-ask-chatgpt",
+    title: "Ask ChatGPT",
+    client: "Enku Coffee",
+    category: "Commercials",
+    format: "9:16",
+    duration: "00:19",
+    role: "Camera · Edit · Motion",
+    description: "Someone asks an AI for the best coffee lab in Addis. The answer is Enku.",
+    image: "work-enku-ask-chatgpt",
+    video: { platform: "youtube", id: "5GqXBlmSiVo" },
+  },
+  {
+    id: "enku-cupping-experience",
+    title: "Cupping Experience",
+    client: "Enku Coffee",
+    category: "Commercials",
+    format: "9:16",
+    duration: "00:20",
+    role: "Camera · Edit · Motion",
+    description: "An invitation to Enku's cupping session for professionals, roasters and coffee buyers.",
+    image: "work-enku-cupping-experience",
+    video: { platform: "youtube", id: "-1xYBceJeOc" },
+  },
+  {
+    id: "enku-lab-services",
+    title: "Lab Services",
+    client: "Enku Coffee",
+    category: "Commercials",
+    format: "9:16",
+    duration: "00:17",
+    role: "Camera · Edit · Motion",
+    description: "Visual inspection, moisture testing and impurity analysis, explained in seventeen seconds.",
+    image: "work-enku-lab-services",
+    video: { platform: "youtube", id: "C9747tUfRAo" },
+  },
+  {
+    id: "gm-workshop",
+    title: "The Workshop",
+    client: "GM Furniture",
+    category: "Commercials",
+    format: "9:16",
+    duration: "01:10",
+    role: "Camera · Edit",
+    description: "The workshop crew breaks into a dance routine on the factory floor, ending in the showroom.",
+    image: "work-gm-workshop",
+    video: { platform: "youtube", id: "oeifkDal0Jk" },
+  },
+  {
+    id: "showroom-showcase",
+    title: "Showroom Showcase",
+    client: "GM Furniture",
+    category: "Commercials",
+    format: "9:16",
+    duration: "00:45",
+    role: "Camera · Edit",
+    description: "A vertical walk-through of the showroom's featured pieces, made for TikTok and Reels.",
+    image: "work-showroom",
+    video: { platform: "tiktok", id: "7496900746877717766" },
+  },
+  {
+    id: "print-memories",
+    title: "Memories in Print",
+    client: "Print studio",
+    category: "Commercials",
+    format: "9:16",
+    duration: "00:47",
+    role: "Camera · Edit",
+    description: "An old family photo, restored and printed large, presented straight off the press.",
+    image: "work-print-memories",
+    video: { platform: "youtube", id: "HlHlKQCYcyY" },
+  },
+  {
+    id: "taptap-send",
+    title: "Sent in Seconds",
+    client: "Taptap Send",
+    category: "Commercials",
+    format: "9:16",
+    duration: "01:33",
+    role: "Camera · Edit · Grade",
+    description: "A café argument settled by a transfer that lands before the bill does.",
+    image: "work-taptap-send",
+    video: { platform: "youtube", id: "79cK-oCTO8U" },
+  },
+  {
+    id: "nardi-sales-first",
+    title: "Sales First",
+    client: "Nardi",
+    category: "Motion graphics",
+    format: "9:16",
+    duration: "00:18",
+    role: "Edit · Motion",
+    description: "Talking head meets animated icons: why the metric that matters in digital marketing is sales.",
+    image: "work-nardi-sales-first",
+    video: { platform: "youtube", id: "m_bzUrQBaSU" },
+  },
+  {
+    id: "nigus-logo-reveal",
+    title: "Logo Reveal",
+    client: "Nigus Media",
+    category: "Motion graphics",
+    format: "9:16",
+    duration: "00:03",
+    role: "Motion",
+    description: "A three-second animated sting for the studio's own brand.",
+    image: "work-nigus-logo-reveal",
+    video: { platform: "youtube", id: "Yri1luxikcg" },
+  },
+  {
+    id: "street-setup",
+    title: "Street Setup",
+    client: "Behind the scenes",
+    category: "Cinematic & BTS",
+    format: "9:16",
+    duration: "00:16",
+    role: "Camera",
+    description: "Rigging a gimbal shot on a busy Addis street before the talent walks through.",
+    image: "work-street-setup",
+    video: { platform: "youtube", id: "W7ELzB3VtM8" },
+  },
+  {
+    id: "eid-mubarak",
+    title: "Eid Mubarak",
+    client: "GM Furniture",
+    category: "Brand films",
+    format: "9:16",
+    duration: "00:48",
+    role: "Camera · Edit · Grade",
+    description: "A studio Eid greeting: flowers, sweets and a sharp suit, timed to land on the brand's festive end card.",
+    image: "work-eid-mubarak",
+    video: { platform: "youtube", id: "YT_EID" },
+  },
+  {
+    id: "cherry-giveaway",
+    title: "Your Giveaway Sofa",
+    client: "Cherry Sofa · GM Furniture",
+    category: "Motion graphics",
+    format: "9:16",
+    duration: "00:12",
+    role: "Motion",
+    description: "One sofa, six colourways, cycling to the beat for a social giveaway.",
+    image: "work-cherry-giveaway",
+    video: { platform: "youtube", id: "YT_CHERRY" },
+  },
+  {
+    id: "studio-day",
+    title: "Studio Day",
+    client: "Behind the scenes",
+    category: "Cinematic & BTS",
+    format: "9:16",
+    duration: "00:25",
+    role: "Camera · Lighting",
+    description: "Lighting, framing and monitor checks from a full day in the studio.",
+    image: "work-studio-day",
+    video: { platform: "youtube", id: "YT_STUDIO" },
+  },
+  {
+    id: "hadid-who-are-we",
+    title: "Who Are We?",
+    client: "Hadid Creatives",
+    category: "Graphic design",
+    format: "9:16",
+    duration: "Poster",
+    role: "Design",
+    description: "A bold brand-introduction cover for Hadid Creatives' social launch.",
+    image: "design-hadid-who",
+  },
+  {
+    id: "hadid-behind-the-scenes",
+    title: "Behind the Scenes",
+    client: "Hadid Creatives",
+    category: "Graphic design",
+    format: "9:16",
+    duration: "Poster",
+    role: "Design",
+    description: "A scrapbook-style collage cover for the studio's behind-the-scenes series.",
+    image: "design-hadid-bts",
+  },
+  {
+    id: "gm-roma-chair",
+    title: "Roma Chair",
+    client: "GM Furniture",
+    category: "Graphic design",
+    format: "9:16",
+    duration: "Poster",
+    role: "Design",
+    description: "Product launch key art for the Roma chair, built around light, shadow and colour.",
+    image: "design-gm-roma",
+  },
+  {
+    id: "rama-kazanchis",
+    title: "Kazanchis Launch",
+    client: "Rama Property Marketing",
+    category: "Graphic design",
+    format: "1:1",
+    duration: "Post",
+    role: "Design",
+    description: "A real-estate offer post: the tower above the clouds, with the discount and payment terms up front.",
+    image: "design-rama-kazanchis",
+  },
+  {
+    id: "rama-eid",
+    title: "Eid Mubarak",
+    client: "Rama Property Marketing",
+    category: "Graphic design",
+    format: "1:1",
+    duration: "Post",
+    role: "Design",
+    description: "A festive greeting that folds a construction skyline into the crescent moon.",
+    image: "design-rama-eid",
   },
 ];
 
