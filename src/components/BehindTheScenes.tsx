@@ -32,7 +32,6 @@ export default function BehindTheScenes() {
                     <h3 className="display text-3xl">{b.title}</h3>
                     <span className="meta text-signal">Roll {String(i + 1).padStart(2, "0")}</span>
                   </div>
-                  <p className="mt-2 text-paper-dim">{b.caption}</p>
                   <dl className="mt-4 grid gap-px overflow-hidden rounded-md border border-line bg-line" style={{ gridTemplateColumns: `repeat(${b.specs.length}, minmax(0, 1fr))` }}>
                     {b.specs.map(([k, v]) => (
                       <div key={k} className="bg-ink px-3 py-2.5">

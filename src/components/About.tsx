@@ -34,16 +34,9 @@ export default function About() {
             I shoot it, cut it <br className="hidden sm:block" />
             and <span className="text-signal">grade it.</span>
           </h2>
-          <div className="mt-10 grid gap-6 text-lg leading-relaxed text-paper-dim sm:grid-cols-2" data-reveal>
-            <p>
-              I'm Nigus, a cinematographer and editor based in Addis Ababa. I turn briefs into films people actually
-              finish watching, for brands, businesses and artists.
-            </p>
-            <p>
-              Because the same eye runs the camera and the timeline, every shot is framed with the cut in mind. That
-              means fewer surprises, a tighter edit and a consistent look from first frame to last.
-            </p>
-          </div>
+          <p className="mt-10 max-w-lg text-lg leading-relaxed text-paper-dim" data-reveal>
+            Cinematographer and editor in Addis Ababa, making films for brands people actually finish watching.
+          </p>
 
           <dl className="mt-14 border-t border-line" data-reveal>
             {roles.map(([role, detail], i) => (

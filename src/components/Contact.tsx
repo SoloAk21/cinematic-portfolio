@@ -51,7 +51,7 @@ export default function Contact() {
             something <span className="text-signal">worth rewatching</span>
           </h2>
           <p className="mt-8 max-w-md text-lg text-paper-dim" data-reveal>
-            Tell me about the project, the date and the budget range. I reply within 24 hours.
+            Project, date, budget. Reply within 24 hours.
           </p>
 
           <div className="mt-12 space-y-6" data-reveal>

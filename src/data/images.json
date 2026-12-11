@@ -98,13 +98,13 @@
     "ratio": 1.7778
   },
   "work-gm-workshop": {
-    "w": 576,
-    "h": 1024,
+    "w": 1080,
+    "h": 1920,
     "widths": [
       360,
       540
     ],
-    "placeholder": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABwAwCdASoQABwAPu1Ct1apoqakGAEwHYllAL84DgywUybKBqAA6ovS2rON1c4QVZcPkuIqDGAMY6dA9FMA5i3yxMD5behQAAA=",
+    "placeholder": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABwAwCdASoQABwAPu1qrU8ppiQiMAgBMB2JZQDCgGkJd7zRTuAAzZe1duG7c6fVKY2SCsare/fSErPzWtELFqNoIW2DxKuYl2LoZZe7rf1Rc9D5vKloCeMZeiAAAA==",
     "ratio": 1.7778
   },
   "work-print-memories": {

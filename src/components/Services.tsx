@@ -11,9 +11,6 @@ export default function Services() {
               One crew, <span className="text-signal">start to finish</span>
             </h2>
           </div>
-          <p className="max-w-sm text-paper-dim md:col-span-4 md:justify-self-end" data-reveal>
-            Hire me for the whole production or just the part you need.
-          </p>
         </header>
 
         <ol className="border-t border-line">
@@ -25,11 +22,10 @@ export default function Services() {
               style={{ ["--d" as string]: `${i * 70}ms` }}
             >
               <span className="meta text-signal md:col-span-1">{s.no}</span>
-              <h3 className="display text-4xl transition-transform duration-500 ease-out group-hover:translate-x-2 md:col-span-4 md:text-5xl">
+              <h3 className="display text-4xl transition-transform duration-500 ease-out group-hover:translate-x-2 md:col-span-6 md:text-5xl">
                 {s.title}
               </h3>
-              <p className="max-w-md text-paper-dim md:col-span-4">{s.body}</p>
-              <ul className="flex flex-wrap gap-2 md:col-span-3 md:justify-end">
+              <ul className="flex flex-wrap gap-2 md:col-span-5 md:justify-end">
                 {s.tags.map((t) => (
                   <li key={t} className="rounded-full border border-line px-3 py-1 font-mono text-micro uppercase text-paper-dim">
                     {t}
@@ -63,7 +59,6 @@ export default function Services() {
                 >
                   <span className="meta text-paper-mute">V1 · {String(i + 1).padStart(2, "0")}</span>
                   <p className="display mt-2 text-2xl">{p.step}</p>
-                  <p className="mt-1 text-sm text-paper-dim">{p.detail}</p>
                 </li>
               ))}
             </ol>
