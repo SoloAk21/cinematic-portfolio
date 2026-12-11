@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import Img from "./Img";
 import { categories, projects, type Category, type Project } from "@/data/content";
 
@@ -8,6 +9,7 @@ const ready = projects.filter((p) => !p.video || !p.video.id.startsWith("YT_"));
 type Filter = "All" | Category;
 const filters: Filter[] = ["All", ...categories];
 const countOf = (f: Filter) => (f === "All" ? ready.length : ready.filter((p) => p.category === f).length);
+const pad = (n: number) => String(n).padStart(2, "0");
 
 const aspect = { "16:9": "aspect-video", "9:16": "aspect-[9/16]", "1:1": "aspect-square" } as const;
 
@@ -15,6 +17,11 @@ const embedUrl = (video: NonNullable<Project["video"]>) =>
   video.platform === "youtube"
     ? `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
     : `https://www.tiktok.com/embed/v2/${video.id}`;
+
+const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+/* ---------- Viewer ---------- */
 
 function Player({ project, onClose }: { project: Project | null; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -28,9 +35,9 @@ function Player({ project, onClose }: { project: Project | null; onClose: () => 
 
   const frame =
     project?.format === "9:16"
-      ? "aspect-[9/16] max-h-[80svh] max-w-[min(100%,calc(80svh*9/16))]"
+      ? "aspect-[9/16] max-h-[78svh] max-w-[min(100%,calc(78svh*9/16))]"
       : project?.format === "1:1"
-        ? "aspect-square max-h-[80svh] max-w-[min(100%,80svh)]"
+        ? "aspect-square max-h-[78svh] max-w-[min(100%,78svh)]"
         : "aspect-video";
 
   return (
@@ -39,11 +46,11 @@ function Player({ project, onClose }: { project: Project | null; onClose: () => 
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-label={project ? `${project.title} ${project.video ? "video" : "design"}` : "Viewer"}
-      className="m-auto max-h-[100svh] w-full max-w-none bg-transparent p-0 text-paper backdrop:bg-ink-900/90 backdrop:backdrop-blur-md"
+      className="viewer m-auto max-h-[100svh] w-full max-w-none bg-transparent p-0 text-paper backdrop:bg-ink-900/90 backdrop:backdrop-blur-md"
     >
       {project && (
         <div className="mx-auto flex max-h-[100svh] w-full max-w-6xl flex-col gap-4 p-4 md:p-8">
-          <div className="flex items-center justify-between gap-4">
+          <div className="viewer-bar flex items-center justify-between gap-4">
             <p className="meta truncate">
               <span className="text-signal">{project.video ? "▶ Now playing" : "◆ Now viewing"}</span> — {project.title} · {project.client}
             </p>
@@ -51,7 +58,7 @@ function Player({ project, onClose }: { project: Project | null; onClose: () => 
               Close <span aria-hidden>✕</span>
             </button>
           </div>
-          <div className={`relative mx-auto w-full overflow-hidden rounded-xl bg-ink-800 ${frame}`}>
+          <div className={`viewer-frame frame-marks relative mx-auto w-full overflow-hidden rounded-xl bg-ink-800 ${frame}`}>
             {project.video ? (
               <iframe
                 src={embedUrl(project.video)}
@@ -64,63 +71,192 @@ function Player({ project, onClose }: { project: Project | null; onClose: () => 
               <Img name={project.image} alt={`${project.title}, ${project.client}`} sizes="(min-width: 768px) 80vh, 100vw" className="absolute inset-0 h-full w-full object-contain" />
             )}
           </div>
+          <p className="viewer-bar meta text-center text-paper-mute">{project.role} · {project.category}</p>
         </div>
       )}
     </dialog>
   );
 }
 
+/* ---------- Custom cursor: a yellow disc that says what a click will do ---------- */
+
+function Cursor({ scope }: { scope: React.RefObject<HTMLElement> }) {
+  const dot = useRef<HTMLDivElement>(null);
+  const [label, setLabel] = useState<string | null>(null);
+
+  useEffect(() => {
+    const root = scope.current;
+    const el = dot.current;
+    if (!root || !el || !finePointer() || reducedMotion()) return;
+    root.classList.add("has-cursor");
+    let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
+    const tick = () => {
+      cx += (x - cx) * 0.2;
+      cy += (y - cy) * 0.2;
+      el.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.1 ? requestAnimationFrame(tick) : 0;
+    };
+    const move = (e: PointerEvent) => {
+      x = e.clientX;
+      y = e.clientY;
+      const card = (e.target as HTMLElement).closest<HTMLElement>("[data-cursor]");
+      setLabel(card ? card.dataset.cursor! : null);
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const leave = () => setLabel(null);
+    root.addEventListener("pointermove", move);
+    root.addEventListener("pointerleave", leave);
+    return () => {
+      root.classList.remove("has-cursor");
+      root.removeEventListener("pointermove", move);
+      root.removeEventListener("pointerleave", leave);
+      cancelAnimationFrame(raf);
+    };
+  }, [scope]);
+
+  return (
+    <div ref={dot} aria-hidden className="work-cursor">
+      <span className={`work-cursor-disc ${label ? "is-on" : ""}`}>{label ?? ""}</span>
+    </div>
+  );
+}
+
+/* ---------- Card ---------- */
+
+/** Letters roll up on hover: the title is drawn twice, one copy below the other. */
+function RollTitle({ text, className }: { text: string; className: string }) {
+  return (
+    <h3 className={`roll ${className}`} aria-label={text}>
+      <span aria-hidden className="roll-inner">
+        <span>{text}</span>
+        <span className="text-signal">{text}</span>
+      </span>
+    </h3>
+  );
+}
+
 function Card({ project: p, index, featured, onOpen }: { project: Project; index: number; featured?: boolean; onOpen: (p: Project) => void }) {
   const small = p.format !== "16:9";
-  const action = p.video ? `Play ${p.title} (${p.duration})` : `View ${p.title} full size`;
+  const still = !p.video;
+  const media = useRef<HTMLButtonElement>(null);
+  const vid = useRef<HTMLVideoElement>(null);
+  const [live, setLive] = useState(false);
+
+  // Hover previews on desktop; on touch screens the loop plays while the card sits in the middle of the screen.
+  useEffect(() => {
+    const v = vid.current;
+    const m = media.current;
+    if (!v || !m || reducedMotion()) return;
+    const play = () => {
+      if (!v.src) v.src = v.dataset.src!;
+      v.play().then(() => setLive(true)).catch(() => {});
+    };
+    const stop = () => {
+      v.pause();
+      setLive(false);
+    };
+    if (finePointer()) {
+      m.addEventListener("pointerenter", play);
+      m.addEventListener("pointerleave", stop);
+      m.addEventListener("focus", play);
+      m.addEventListener("blur", stop);
+      return () => {
+        m.removeEventListener("pointerenter", play);
+        m.removeEventListener("pointerleave", stop);
+        m.removeEventListener("focus", play);
+        m.removeEventListener("blur", stop);
+      };
+    }
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? play() : stop()), { rootMargin: "-35% 0px -35% 0px" });
+    io.observe(m);
+    return () => io.disconnect();
+  }, []);
+
+  // Stills tilt towards the pointer, with a soft glare.
+  const tilt = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (!still || !finePointer() || reducedMotion()) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    e.currentTarget.style.setProperty("--rx", `${(-py * 10).toFixed(2)}deg`);
+    e.currentTarget.style.setProperty("--ry", `${(px * 12).toFixed(2)}deg`);
+    e.currentTarget.style.setProperty("--gx", `${((px + 0.5) * 100).toFixed(1)}%`);
+    e.currentTarget.style.setProperty("--gy", `${((py + 0.5) * 100).toFixed(1)}%`);
+  };
+  const untilt = (e: React.PointerEvent<HTMLButtonElement>) => {
+    e.currentTarget.style.setProperty("--rx", "0deg");
+    e.currentTarget.style.setProperty("--ry", "0deg");
+  };
+
   return (
-    <article>
-      <button
-        type="button"
-        onClick={() => onOpen(p)}
-        className="group frame-marks relative block w-full overflow-hidden rounded-lg bg-ink-800 text-left"
-        aria-label={action}
-      >
-        <div className={aspect[p.format]}>
-          <Img
-            name={p.image}
-            alt=""
-            sizes={small ? "(min-width: 768px) 25vw, 50vw" : featured ? "(min-width: 768px) 90vw, 100vw" : "(min-width: 768px) 45vw, 100vw"}
-            className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]"
-          />
-        </div>
-        <span aria-hidden className="absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/30" />
-        <span
-          aria-hidden
-          className={`glass absolute flex items-center gap-2 rounded-full font-mono text-micro uppercase text-paper transition-all duration-500 ease-out md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-visible:translate-y-0 md:group-focus-visible:opacity-100 ${
-            small ? "bottom-3 left-3 px-3 py-1.5" : "bottom-4 left-4 px-4 py-2"
-          }`}
+    <article className="work-card group/card" style={{ ["--i" as string]: index % 8 }}>
+      <div className={still ? "tilt-stage" : ""}>
+        <button
+          ref={media}
+          type="button"
+          onClick={() => onOpen(p)}
+          onPointerMove={tilt}
+          onPointerLeave={untilt}
+          data-cursor={still ? "View" : "Play"}
+          className={`group work-media frame-marks relative block w-full overflow-hidden rounded-lg bg-ink-800 text-left ${still ? "tilt" : ""} ${live ? "is-live" : ""}`}
+          aria-label={p.video ? `Play ${p.title} (${p.duration})` : `View ${p.title} full size`}
         >
-          {p.video ? (
-            <>
-              <span className="text-signal">▶</span> {small ? p.duration : `Play · ${p.duration}`}
-            </>
-          ) : (
-            <>
-              <span className="text-signal">◆</span> View
-            </>
+          <div className={aspect[p.format]}>
+            <Img
+              name={p.image}
+              alt=""
+              sizes={small ? "(min-width: 768px) 25vw, 50vw" : featured ? "(min-width: 768px) 90vw, 100vw" : "(min-width: 768px) 45vw, 100vw"}
+              className="work-poster h-full w-full object-cover"
+            />
+          </div>
+          {p.preview && (
+            <video
+              ref={vid}
+              data-src={p.preview}
+              muted
+              loop
+              playsInline
+              preload="none"
+              aria-hidden
+              tabIndex={-1}
+              className="work-preview absolute inset-0 h-full w-full object-cover"
+            />
           )}
-        </span>
-      </button>
+          {still && <span aria-hidden className="tilt-glare" />}
+          <span aria-hidden className="work-shade absolute inset-0" />
+          <span aria-hidden className={`work-index font-mono text-micro text-paper ${small ? "left-3 top-3" : "left-4 top-4"}`}>
+            {pad(index + 1)}
+          </span>
+          <span
+            aria-hidden
+            className={`work-chip glass absolute flex items-center gap-2 rounded-full font-mono text-micro uppercase text-paper ${
+              small ? "bottom-3 left-3 px-3 py-1.5" : "bottom-4 left-4 px-4 py-2"
+            }`}
+          >
+            {p.video ? (
+              <>
+                <span className="text-signal">{live ? "●" : "▶"}</span> {live ? "Preview" : small ? p.duration : `Play · ${p.duration}`}
+              </>
+            ) : (
+              <>
+                <span className="text-signal">◆</span> View
+              </>
+            )}
+          </span>
+        </button>
+      </div>
       {small ? (
         <div className="mt-4">
-          <p className="meta text-signal">
-            {String(index + 1).padStart(2, "0")} · {p.client}
-          </p>
-          <h3 className="display mt-1.5 text-2xl md:text-[1.65rem]">{p.title}</h3>
+          <p className="meta text-signal">{p.client}</p>
+          <RollTitle text={p.title} className="display mt-1.5 text-2xl md:text-[1.65rem]" />
           <p className="mt-2 text-sm text-paper-dim">{p.description}</p>
         </div>
       ) : (
         <div className="mt-5 grid grid-cols-[auto_1fr] gap-x-5">
-          <span className="meta pt-1.5 text-signal">{String(index + 1).padStart(2, "0")}</span>
+          <span className="meta pt-1.5 text-signal">{pad(index + 1)}</span>
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 className="display text-3xl md:text-4xl">{p.title}</h3>
+              <RollTitle text={p.title} className="display text-3xl md:text-4xl" />
               <p className="meta">{p.client} · {p.category}</p>
             </div>
             <p className="mt-3 max-w-xl text-paper-dim">{p.description}</p>
@@ -137,14 +273,20 @@ function Card({ project: p, index, featured, onOpen }: { project: Project; index
   );
 }
 
-function Group({ label, items, start, onOpen }: { label?: string; items: Project[]; start: number; onOpen: (p: Project) => void }) {
+function Group({ label, items, start, cols, onOpen }: { label?: string; items: Project[]; start: number; cols: string; onOpen: (p: Project) => void }) {
   if (!items.length) return null;
   return (
     <div className={start > 0 ? "mt-20 md:mt-28" : ""}>
-      {label && <p className="eyebrow mb-8">{label}</p>}
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6 md:gap-y-14">
+      {label && (
+        <div className="mb-8 flex items-center gap-4">
+          <p className="eyebrow shrink-0">{label}</p>
+          <span aria-hidden className="rule-grow h-px flex-1 bg-line" />
+          <span className="meta text-paper-mute">{pad(items.length)}</span>
+        </div>
+      )}
+      <ul className={`grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 md:gap-y-14 ${cols}`}>
         {items.map((p, i) => (
-          <li key={p.id}>
+          <li key={p.id} style={{ viewTransitionName: `w-${p.id}` }}>
             <Card project={p} index={start + i} onOpen={onOpen} />
           </li>
         ))}
@@ -153,7 +295,10 @@ function Group({ label, items, start, onOpen }: { label?: string; items: Project
   );
 }
 
+/* ---------- Section ---------- */
+
 export default function Work() {
+  const section = useRef<HTMLElement>(null);
   const [open, setOpen] = useState<Project | null>(null);
   const [filter, setFilter] = useState<Filter>("All");
 
@@ -163,8 +308,42 @@ export default function Work() {
   const stills = shown.filter((p) => !p.video);
   const labelled = [films, verticals, stills].filter((g) => g.length).length > 1;
 
+  // Cards reveal with a staggered shutter wipe as they scroll in; re-run after every filter change.
+  useEffect(() => {
+    const cards = Array.from(section.current?.querySelectorAll<HTMLElement>(".work-card:not(.is-in)") ?? []);
+    if (!("IntersectionObserver" in window) || reducedMotion()) {
+      cards.forEach((c) => c.classList.add("is-in"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.querySelector(".work-card")?.classList.add("is-in");
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.01 },
+    );
+    // A fully clipped element never reports as visible, so watch each card's list item instead.
+    cards.forEach((c) => c.parentElement && io.observe(c.parentElement));
+    return () => io.disconnect();
+  }, [filter]);
+
+  const choose = (f: Filter) => {
+    if (f === filter) return;
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (doc.startViewTransition && !reducedMotion()) {
+      section.current?.classList.add("is-filtering");
+      const t = doc.startViewTransition(() => flushSync(() => setFilter(f))) as { finished: Promise<void> };
+      t.finished.finally(() => section.current?.classList.remove("is-filtering"));
+    } else {
+      setFilter(f);
+    }
+  };
+
   return (
-    <section id="work" aria-labelledby="work-title" className="relative py-24 md:py-36">
+    <section ref={section} id="work" aria-labelledby="work-title" className="relative py-24 md:py-36">
       <div className="container">
         <header className="mb-10 grid gap-6 md:mb-14 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
@@ -174,31 +353,34 @@ export default function Work() {
             </h2>
           </div>
           <p className="max-w-sm text-paper-dim md:col-span-4 md:justify-self-end" data-reveal style={{ ["--d" as string]: "120ms" }}>
-            Commercials, brand films, motion graphics and design. Each one shot, edited and made in-house.
+            Commercials, brand films, motion graphics and design. Hover a frame to preview it, click to watch.
           </p>
         </header>
 
-        <div
-          role="group"
-          aria-label="Filter work by category"
-          className="-mx-5 mb-12 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:mb-16 md:flex-wrap md:px-0"
-        >
-          {filters.map((f) => {
-            const active = f === filter;
-            return (
-              <button
-                key={f}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setFilter(f)}
-                className={`shrink-0 rounded-full border px-4 py-2.5 font-mono text-micro uppercase transition-colors duration-300 ${
-                  active ? "border-signal bg-signal text-ink" : "border-paper/15 text-paper-dim hover:border-paper/40 hover:text-paper"
-                }`}
-              >
-                {f} <span className={active ? "text-ink/60" : "text-paper-mute"}>{countOf(f)}</span>
-              </button>
-            );
-          })}
+        <div className="mb-12 flex flex-col gap-5 md:mb-16 md:flex-row md:items-center md:justify-between">
+          <div role="group" aria-label="Filter work by category" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0">
+            {filters.map((f) => {
+              const active = f === filter;
+              return (
+                <button
+                  key={f}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => choose(f)}
+                  className={`chip shrink-0 rounded-full border px-4 py-2.5 font-mono text-micro uppercase ${
+                    active ? "border-signal bg-signal text-ink" : "border-paper/15 text-paper-dim hover:border-paper/40 hover:text-paper"
+                  }`}
+                >
+                  {f} <span className={active ? "text-ink/60" : "text-paper-mute"}>{countOf(f)}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="meta hidden shrink-0 md:block" aria-live="polite">
+            <span className="text-paper-mute">Showing</span>{" "}
+            <span key={filter} className="counter-flip inline-block text-signal">{pad(shown.length)}</span>{" "}
+            <span className="text-paper-mute">/ {pad(ready.length)}</span>
+          </p>
         </div>
 
         {films.length > 0 && (
@@ -206,7 +388,7 @@ export default function Work() {
             {films.map((p, i) => {
               const featured = i === 0 && films.length % 2 === 1;
               return (
-                <li key={p.id} className={featured ? "md:col-span-2" : ""}>
+                <li key={p.id} className={featured ? "md:col-span-2" : ""} style={{ viewTransitionName: `w-${p.id}` }}>
                   <Card project={p} index={i} featured={featured} onOpen={setOpen} />
                 </li>
               );
@@ -215,13 +397,21 @@ export default function Work() {
         )}
 
         <Group
-          label={labelled ? "Vertical · made for Reels, TikTok and Shorts" : undefined}
+          label={labelled ? "Vertical · Reels, TikTok and Shorts" : undefined}
           items={verticals}
           start={films.length}
+          cols="md:grid-cols-4"
           onOpen={setOpen}
         />
-        <Group label={labelled ? "Graphic design · posters and social key art" : undefined} items={stills} start={films.length + verticals.length} onOpen={setOpen} />
+        <Group
+          label={labelled ? "Graphic design · posters and key art" : undefined}
+          items={stills}
+          start={films.length + verticals.length}
+          cols="md:grid-cols-3 lg:grid-cols-4"
+          onOpen={setOpen}
+        />
       </div>
+      <Cursor scope={section} />
       <Player project={open} onClose={() => setOpen(null)} />
     </section>
   );
