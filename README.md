@@ -34,5 +34,6 @@ To add a project: put the original image in `assets-src/`, add it to `jobs` in
 
 ## Deploy
 
-GitHub Pages via `.github/workflows/deploy.yml`. Every push to `main` lints, builds, tests and deploys.
-One-time setup: repository Settings → Pages → Source: **GitHub Actions**.
+Netlify builds and hosts the site using `netlify.toml` (`npm run build && npm test`, publish `dist/`).
+Every pull request gets a deploy preview, and merging to `main` deploys to production.
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, build and the smoke tests as a separate check.
