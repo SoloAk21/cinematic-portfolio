@@ -8,6 +8,7 @@ import Services from "@/components/Services";
 import BehindTheScenes from "@/components/BehindTheScenes";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import QuickChat from "@/components/QuickChat";
 import { useReveal } from "@/hooks/useReveal";
 
 export default function Index() {
@@ -26,6 +27,7 @@ export default function Index() {
         <Contact />
       </main>
       <Footer />
+      <QuickChat />
     </>
   );
 }

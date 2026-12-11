@@ -41,7 +41,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden border-t border-line py-24 md:py-36">
+    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden py-16 md:py-28">
       <div aria-hidden className="pointer-events-none absolute -right-40 top-20 h-[36rem] w-[36rem] rounded-full bg-signal/[0.07] blur-[120px]" />
       <div className="container relative grid gap-16 lg:grid-cols-12 lg:gap-6">
         <div className="lg:col-span-6">

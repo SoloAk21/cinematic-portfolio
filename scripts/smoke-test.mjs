@@ -18,8 +18,8 @@ for (const id of ["home", "work", "about", "services", "contact"]) {
 }
 check(/<h1[^>]*>/.test(html), "page has one h1");
 check((html.match(/<h1/g) ?? []).length === 1, "exactly one h1");
-check(html.includes('property="og:url" content="https://www.nigusdawit.com/"'), "og:url is the real domain");
-check(html.includes('og:image" content="https://www.nigusdawit.com/og-image.jpg"'), "og:image is absolute");
+check(html.includes('property="og:url" content="https://nigusproduction.netlify.app/"'), "og:url is the live address");
+check(html.includes('og:image" content="https://nigusproduction.netlify.app/og-image.jpg"'), "og:image is absolute");
 check(!/yourdomain\.com/.test(html), "no placeholder domains");
 
 // every local file the HTML references must exist in dist

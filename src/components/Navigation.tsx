@@ -123,13 +123,13 @@ export default function Navigation() {
         hidden={!open}
         className="glass fixed inset-x-3 top-[4.75rem] rounded-3xl p-6 md:hidden"
       >
-        <ul className="space-y-1">
+        <ul className="space-y-2">
           {links.map((l, i) => (
             <li key={l.id}>
               <a
                 href={`#${l.id}`}
                 onClick={() => setOpen(false)}
-                className="flex items-baseline justify-between border-b border-line py-4"
+                className="flex items-baseline justify-between rounded-xl bg-white/[0.04] px-4 py-4"
               >
                 <span className="display text-4xl">{l.label}</span>
                 <span className="meta">0{i + 1}</span>

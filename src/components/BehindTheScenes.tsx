@@ -13,7 +13,7 @@ const spans = [
 
 export default function BehindTheScenes() {
   return (
-    <section id="process" aria-labelledby="bts-title" className="relative border-t border-line py-16 md:py-32">
+    <section id="process" aria-labelledby="bts-title" className="relative py-16 md:py-28">
       <div className="container">
         <header className="mb-10 md:mb-14">
           <p className="eyebrow mb-4" data-reveal>Behind the scenes</p>
@@ -29,7 +29,7 @@ export default function BehindTheScenes() {
                 name={b.image}
                 alt={b.title}
                 sizes={i === 0 ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 50vw"}
-                className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06]"
+                className={`h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06] ${i === spans.length - 1 ? "object-[50%_18%]" : ""}`}
               />
               <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
               <span className="meta absolute bottom-3 left-3 text-paper md:bottom-4 md:left-4">{b.title}</span>

@@ -44,7 +44,7 @@ const jobs = {
   "bts-monitor": ["bts-monitor.jpg", [360, 576]],
   "bts-crew": ["bts-crew.jpg", [360, 576]],
   "bts-rig": ["bts-rig.jpg", [360, 576]],
-  "bts-lunch": ["bts-lunch.jpg", [360, 576]],
+  "bts-playback": ["bts-playback.jpg", [360, 576]],
   "bts-street": ["bts-street.jpg", [360, 464]],
 };
 

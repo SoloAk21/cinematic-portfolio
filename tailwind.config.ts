@@ -11,7 +11,7 @@ export default {
     extend: {
       colors: {
         ink: { DEFAULT: "#0A0A0A", 900: "#060606", 800: "#111111", 700: "#181818" },
-        paper: { DEFAULT: "#EEEBE4", dim: "#A7A49C", mute: "#6F6C66" },
+        paper: { DEFAULT: "#EEEBE4", dim: "#A7A49C", mute: "#8C8981" },
         signal: { DEFAULT: "#FCCB00", soft: "#FFE066", deep: "#C99F00" },
         line: "rgba(238, 235, 228, 0.1)",
       },
@@ -24,7 +24,7 @@ export default {
         "display-xl": ["clamp(4.5rem, 22vw, 15rem)", { lineHeight: "0.82", letterSpacing: "-0.02em" }],
         "display-lg": ["clamp(3rem, 9vw, 8.5rem)", { lineHeight: "0.88", letterSpacing: "-0.02em" }],
         "display-md": ["clamp(2.25rem, 5.5vw, 5rem)", { lineHeight: "0.95", letterSpacing: "-0.015em" }],
-        micro: ["0.6875rem", { lineHeight: "1rem", letterSpacing: "0.14em" }],
+        micro: ["0.75rem", { lineHeight: "1.1rem", letterSpacing: "0.12em" }],
       },
       transitionTimingFunction: {
         cut: "cubic-bezier(0.7, 0, 0.2, 1)",

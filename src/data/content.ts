@@ -7,7 +7,7 @@ export const site = {
   email: "nigus.production@gmail.com",
   phone: "+251 92 034 8215",
   phoneHref: "tel:+251920348215",
-  url: "https://www.nigusdawit.com",
+  url: "https://nigusproduction.netlify.app",
 };
 
 export type Social = { label: string; handle: string; url: string };
@@ -74,7 +74,7 @@ export type ImageKey =
   | "bts-monitor"
   | "bts-crew"
   | "bts-rig"
-  | "bts-lunch"
+  | "bts-playback"
   | "bts-street";
 
 // Order matters: within each category, the first landscape film is the featured one.
@@ -385,7 +385,7 @@ export const bts: { image: ImageKey; title: string }[] = [
   { image: "bts-monitor", title: "Framing" },
   { image: "bts-crew", title: "Blocking" },
   { image: "bts-rig", title: "Rig check" },
-  { image: "bts-lunch", title: "Injera break" },
+  { image: "bts-playback", title: "Playback" },
 ];
 
 export const clients = [
