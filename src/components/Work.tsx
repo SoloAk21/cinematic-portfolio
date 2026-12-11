@@ -203,7 +203,10 @@ function Card({ project: p, index, featured, onOpen }: { project: Project; index
         m.removeEventListener("blur", stop);
       };
     }
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? play() : stop()), { rootMargin: "-35% 0px -35% 0px" });
+    // Phones: save data on slow or metered connections.
+    const net = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (net?.saveData || /2g|3g/.test(net?.effectiveType ?? "")) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? play() : stop()), { rootMargin: "-40% 0px -40% 0px" });
     io.observe(m);
     return () => io.disconnect();
   }, []);
@@ -295,7 +298,7 @@ function Card({ project: p, index, featured, onOpen }: { project: Project; index
               <p className="meta">{p.client} · {p.category}</p>
             </div>
             {p.pdf && (
-              <a href={p.pdf.url} target="_blank" rel="noopener" className="link-underline mt-4 inline-block font-mono text-micro uppercase text-signal">
+              <a href={p.pdf.url} target="_blank" rel="noopener" className="mt-2 inline-block py-2.5 font-mono text-micro uppercase text-signal underline-offset-4 hover:underline">
                 {p.pdf.label} ↗
               </a>
             )}
@@ -306,17 +309,17 @@ function Card({ project: p, index, featured, onOpen }: { project: Project; index
   );
 }
 
-/** On desktop a row that doesn't fill up gets a "your brand next" tile instead of a hole. */
-function Filler({ span }: { span: number }) {
+/** A row that doesn't fill up ends with a "your brand here" tile instead of a hole. */
+function Filler({ span, className }: { span: number; className: string }) {
   if (!span) return null;
   return (
-    <li className="hidden md:block" style={{ gridColumn: `span ${span} / span ${span}` }}>
+    <li className={className} style={{ gridColumn: `span ${span} / span ${span}` }}>
       <a
         href="#contact"
-        className="group flex h-full min-h-[12rem] flex-col justify-between rounded-lg border border-dashed border-signal/40 p-5 transition-colors duration-500 hover:border-signal hover:bg-signal hover:text-ink"
+        className="group flex h-full min-h-[10rem] flex-col justify-between rounded-lg border border-dashed border-signal/40 p-4 transition-colors duration-500 hover:border-signal hover:bg-signal hover:text-ink md:p-5"
       >
         <span className="meta text-signal group-hover:text-ink">Next frame</span>
-        <span className="display text-3xl leading-none lg:text-4xl">
+        <span className="display text-2xl leading-none md:text-3xl lg:text-4xl">
           Your brand <span className="text-signal group-hover:text-ink">here</span>
         </span>
         <span className="meta">Book a shoot →</span>
@@ -328,6 +331,7 @@ function Filler({ span }: { span: number }) {
 function Group({ label, items, start, cols, onOpen }: { label?: string; items: Project[]; start: number; cols: number; onOpen: (p: Project) => void }) {
   if (!items.length) return null;
   const gap = (cols - (items.length % cols)) % cols;
+  const gapMobile = items.length % 2;
   return (
     <div className={start > 0 ? "mt-14 md:mt-24" : ""}>
       {label && (
@@ -335,17 +339,18 @@ function Group({ label, items, start, cols, onOpen }: { label?: string; items: P
           <p className="eyebrow shrink-0">{label}</p>
           <span aria-hidden className="h-px flex-1 bg-line" />
           <span className="meta text-paper-mute">
-            {pad(items.length)} <span className="md:hidden">· swipe →</span>
+            {pad(items.length)}
           </span>
         </div>
       )}
-      <ul className={`swipe md:grid md:gap-x-6 md:gap-y-14 ${cols === 5 ? "md:grid-cols-5" : "md:grid-cols-4"}`}>
+      <ul className={`grid grid-cols-2 gap-x-3 gap-y-8 md:gap-x-6 md:gap-y-14 ${cols === 5 ? "md:grid-cols-5" : "md:grid-cols-4"}`}>
         {items.map((p, i) => (
-          <li key={p.id} className="w-[44vw] max-w-[14rem] md:w-auto md:max-w-none" style={{ viewTransitionName: `w-${p.id}` }}>
+          <li key={p.id} style={{ viewTransitionName: `w-${p.id}` }}>
             <Card project={p} index={start + i} onOpen={onOpen} />
           </li>
         ))}
-        <Filler span={gap} />
+        <Filler span={gapMobile} className="md:hidden" />
+        <Filler span={gap} className="hidden md:block" />
       </ul>
     </div>
   );
@@ -424,7 +429,7 @@ export default function Work() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => choose(f)}
-                  className={`chip shrink-0 rounded-full border px-4 py-2.5 font-mono text-micro uppercase ${
+                  className={`chip shrink-0 rounded-full border px-4 py-3 font-mono text-micro uppercase ${
                     active ? "border-signal bg-signal text-ink" : "border-paper/15 text-paper-dim hover:border-paper/40 hover:text-paper"
                   }`}
                 >
@@ -440,19 +445,12 @@ export default function Work() {
           </p>
         </div>
 
-        {films.length > 0 && labelled && (
-          <div className="mb-5 flex items-center gap-4 md:hidden">
-            <p className="eyebrow shrink-0">Films</p>
-            <span aria-hidden className="h-px flex-1 bg-line" />
-            <span className="meta text-paper-mute">{pad(films.length)} · swipe →</span>
-          </div>
-        )}
         {films.length > 0 && (
-          <ul className="swipe md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-20">
+          <ul className="grid gap-y-12 md:grid-cols-2 md:gap-x-6 md:gap-y-20">
             {films.map((p, i) => {
               const featured = i === 0 && films.length % 2 === 1;
               return (
-                <li key={p.id} className={`w-[84vw] md:w-auto ${featured ? "md:col-span-2" : ""}`} style={{ viewTransitionName: `w-${p.id}` }}>
+                <li key={p.id} className={featured ? "md:col-span-2" : ""} style={{ viewTransitionName: `w-${p.id}` }}>
                   <Card project={p} index={i} featured={featured} onOpen={setOpen} />
                 </li>
               );

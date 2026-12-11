@@ -18,9 +18,9 @@ export default function Index() {
       <main id="main">
         <Hero />
         <Marquee />
-        <Clients />
         <Work />
         <About />
+        <Clients />
         <Services />
         <BehindTheScenes />
         <Contact />

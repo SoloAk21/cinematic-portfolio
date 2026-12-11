@@ -74,7 +74,7 @@ export default function Contact() {
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-ghost !px-4 !py-2.5"
+                    className="btn-ghost !px-4 !py-3"
                     aria-label={`${s.label}: ${s.handle} (opens in a new tab)`}
                   >
                     {s.label} <span aria-hidden>↗</span>
