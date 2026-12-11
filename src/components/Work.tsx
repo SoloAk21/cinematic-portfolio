@@ -426,7 +426,7 @@ export default function Work() {
         </header>
 
         <div className="mb-10 flex flex-col gap-5 md:mb-16 md:flex-row md:items-center md:justify-between">
-          <div role="group" aria-label="Filter work by category" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0">
+          <div role="group" aria-label="Filter work by category" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {filters.map((f) => {
               const active = f === filter;
               return (
@@ -435,7 +435,7 @@ export default function Work() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => choose(f)}
-                  className={`chip shrink-0 rounded-full border px-4 py-3 font-mono text-micro uppercase ${
+                  className={`chip whitespace-nowrap rounded-full border px-2 py-3 text-center font-mono text-micro uppercase tracking-[0.06em] max-[359px]:text-[0.625rem] max-[359px]:tracking-normal sm:px-4 sm:tracking-[0.12em] ${
                     active ? "border-signal bg-signal text-ink" : "border-paper/15 text-paper-dim hover:border-paper/40 hover:text-paper"
                   }`}
                 >
