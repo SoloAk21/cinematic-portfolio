@@ -237,12 +237,12 @@ function Card({ project: p, index, featured, onOpen }: { project: Project; index
           className={`group work-media frame-marks relative block w-full overflow-hidden rounded-lg bg-ink-800 text-left ${still ? "tilt" : ""} ${live ? "is-live" : ""}`}
           aria-label={p.video ? `Play ${p.title} (${p.duration})` : `View ${p.title} full size`}
         >
-          <div className={aspect[p.format]}>
+          <div className={still ? "aspect-[4/5]" : aspect[p.format]}>
             <Img
               name={p.image}
               alt=""
               sizes={small ? "(min-width: 768px) 25vw, 50vw" : featured ? "(min-width: 768px) 90vw, 100vw" : "(min-width: 768px) 45vw, 100vw"}
-              className="work-poster h-full w-full object-cover"
+              className={`work-poster h-full w-full object-cover ${still ? "object-top" : ""}`}
             />
           </div>
           {p.preview && (
@@ -306,23 +306,46 @@ function Card({ project: p, index, featured, onOpen }: { project: Project; index
   );
 }
 
-function Group({ label, items, start, cols, onOpen }: { label?: string; items: Project[]; start: number; cols: string; onOpen: (p: Project) => void }) {
-  if (!items.length) return null;
+/** On desktop a row that doesn't fill up gets a "your brand next" tile instead of a hole. */
+function Filler({ span }: { span: number }) {
+  if (!span) return null;
   return (
-    <div className={start > 0 ? "mt-20 md:mt-28" : ""}>
+    <li className="hidden md:block" style={{ gridColumn: `span ${span} / span ${span}` }}>
+      <a
+        href="#contact"
+        className="group flex h-full min-h-[12rem] flex-col justify-between rounded-lg border border-dashed border-signal/40 p-5 transition-colors duration-500 hover:border-signal hover:bg-signal hover:text-ink"
+      >
+        <span className="meta text-signal group-hover:text-ink">Next frame</span>
+        <span className="display text-3xl leading-none lg:text-4xl">
+          Your brand <span className="text-signal group-hover:text-ink">here</span>
+        </span>
+        <span className="meta">Book a shoot →</span>
+      </a>
+    </li>
+  );
+}
+
+function Group({ label, items, start, cols, onOpen }: { label?: string; items: Project[]; start: number; cols: number; onOpen: (p: Project) => void }) {
+  if (!items.length) return null;
+  const gap = (cols - (items.length % cols)) % cols;
+  return (
+    <div className={start > 0 ? "mt-14 md:mt-24" : ""}>
       {label && (
-        <div className="mb-8 flex items-center gap-4">
+        <div className="mb-5 flex items-center gap-4 md:mb-8">
           <p className="eyebrow shrink-0">{label}</p>
-          <span aria-hidden className="rule-grow h-px flex-1 bg-line" />
-          <span className="meta text-paper-mute">{pad(items.length)}</span>
+          <span aria-hidden className="h-px flex-1 bg-line" />
+          <span className="meta text-paper-mute">
+            {pad(items.length)} <span className="md:hidden">· swipe →</span>
+          </span>
         </div>
       )}
-      <ul className={`grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 md:gap-y-14 ${cols}`}>
+      <ul className={`swipe md:grid md:gap-x-6 md:gap-y-14 ${cols === 5 ? "md:grid-cols-5" : "md:grid-cols-4"}`}>
         {items.map((p, i) => (
-          <li key={p.id} style={{ viewTransitionName: `w-${p.id}` }}>
+          <li key={p.id} className="w-[44vw] max-w-[14rem] md:w-auto md:max-w-none" style={{ viewTransitionName: `w-${p.id}` }}>
             <Card project={p} index={start + i} onOpen={onOpen} />
           </li>
         ))}
+        <Filler span={gap} />
       </ul>
     </div>
   );
@@ -376,9 +399,9 @@ export default function Work() {
   };
 
   return (
-    <section ref={section} id="work" aria-labelledby="work-title" className="relative py-24 md:py-36">
+    <section ref={section} id="work" aria-labelledby="work-title" className="relative pb-16 pt-14 md:py-32">
       <div className="container">
-        <header className="mb-10 grid gap-6 md:mb-14 md:grid-cols-12 md:items-end">
+        <header className="mb-8 grid gap-4 md:mb-14 md:gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <p className="eyebrow mb-5" data-reveal>Selected work</p>
             <h2 id="work-title" className="display text-display-lg" data-reveal="mask">
@@ -386,11 +409,12 @@ export default function Work() {
             </h2>
           </div>
           <p className="max-w-sm text-paper-dim md:col-span-4 md:justify-self-end" data-reveal style={{ ["--d" as string]: "120ms" }}>
-            Hover to preview. Click to watch.
+            <span className="on-hover">Hover to preview. Click to watch.</span>
+            <span className="on-touch">Tap any frame to watch.</span>
           </p>
         </header>
 
-        <div className="mb-12 flex flex-col gap-5 md:mb-16 md:flex-row md:items-center md:justify-between">
+        <div className="mb-10 flex flex-col gap-5 md:mb-16 md:flex-row md:items-center md:justify-between">
           <div role="group" aria-label="Filter work by category" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0">
             {filters.map((f) => {
               const active = f === filter;
@@ -416,12 +440,19 @@ export default function Work() {
           </p>
         </div>
 
+        {films.length > 0 && labelled && (
+          <div className="mb-5 flex items-center gap-4 md:hidden">
+            <p className="eyebrow shrink-0">Films</p>
+            <span aria-hidden className="h-px flex-1 bg-line" />
+            <span className="meta text-paper-mute">{pad(films.length)} · swipe →</span>
+          </div>
+        )}
         {films.length > 0 && (
-          <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2 md:gap-y-20">
+          <ul className="swipe md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-20">
             {films.map((p, i) => {
               const featured = i === 0 && films.length % 2 === 1;
               return (
-                <li key={p.id} className={featured ? "md:col-span-2" : ""} style={{ viewTransitionName: `w-${p.id}` }}>
+                <li key={p.id} className={`w-[84vw] md:w-auto ${featured ? "md:col-span-2" : ""}`} style={{ viewTransitionName: `w-${p.id}` }}>
                   <Card project={p} index={i} featured={featured} onOpen={setOpen} />
                 </li>
               );
@@ -430,17 +461,17 @@ export default function Work() {
         )}
 
         <Group
-          label={labelled ? "Vertical · Reels, TikTok and Shorts" : undefined}
+          label={labelled ? "Vertical" : undefined}
           items={verticals}
           start={films.length}
-          cols="md:grid-cols-4"
+          cols={4}
           onOpen={setOpen}
         />
         <Group
-          label={labelled ? "Graphic design · posters and key art" : undefined}
+          label={labelled ? "Graphic design" : undefined}
           items={stills}
           start={films.length + verticals.length}
-          cols="md:grid-cols-3 lg:grid-cols-4"
+          cols={5}
           onOpen={setOpen}
         />
       </div>

@@ -1,6 +1,7 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
+import Clients from "@/components/Clients";
 import Work from "@/components/Work";
 import About from "@/components/About";
 import Services from "@/components/Services";
@@ -17,6 +18,7 @@ export default function Index() {
       <main id="main">
         <Hero />
         <Marquee />
+        <Clients />
         <Work />
         <About />
         <Services />

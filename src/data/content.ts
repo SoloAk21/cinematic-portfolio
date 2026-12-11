@@ -66,9 +66,16 @@ export type ImageKey =
   | "design-gm-roma"
   | "design-rama-eid"
   | "design-rama-kazanchis"
-  | "bts-set"
-  | "bts-grade"
-  | "bts-aerial";
+  | "step-discovery"
+  | "step-prep"
+  | "step-shoot"
+  | "step-post"
+  | "bts-studio"
+  | "bts-monitor"
+  | "bts-crew"
+  | "bts-rig"
+  | "bts-lunch"
+  | "bts-street";
 
 // Order matters: within each category, the first landscape film is the featured one.
 export const projects: Project[] = [
@@ -363,43 +370,31 @@ export const services = [
   },
 ];
 
-export const process = [
-  { step: "Discovery", detail: "Your goals, audience and references" },
-  { step: "Pre-production", detail: "Script, storyboard, shot list, schedule" },
-  { step: "Production", detail: "Shoot day with a lean, prepared crew" },
-  { step: "Post", detail: "Edit, sound, colour and graphics" },
-  { step: "Delivery", detail: "Masters and social cut-downs in every format" },
+export const process: { step: string; detail: string; image: ImageKey }[] = [
+  { step: "Discovery", detail: "Goals, audience, references", image: "step-discovery" },
+  { step: "Pre-production", detail: "Script, shot list, schedule", image: "step-prep" },
+  { step: "Production", detail: "Lean crew, lit and rolling", image: "step-shoot" },
+  { step: "Post", detail: "Edit, sound, colour, graphics", image: "step-post" },
+  { step: "Delivery", detail: "Masters and every social cut", image: "work-generations" },
 ];
 
-export const bts = [
-  {
-    image: "bts-set" as ImageKey,
-    title: "On set",
-    caption: "Lighting a studio setup on a rigged Sony FX3",
-    specs: [
-      ["Camera", "Sony FX3"],
-      ["Support", "DJI Ronin"],
-      ["Lens", "G Master"],
-    ],
-  },
-  {
-    image: "bts-grade" as ImageKey,
-    title: "In the grade",
-    caption: "Building the look in DaVinci Resolve",
-    specs: [
-      ["Software", "DaVinci Resolve"],
-      ["Pipeline", "Colour managed"],
-    ],
-  },
-  {
-    image: "bts-aerial" as ImageKey,
-    title: "In the air",
-    caption: "Aerial coverage at golden hour",
-    specs: [
-      ["Platform", "Drone"],
-      ["Window", "Golden hour"],
-    ],
-  },
+/** Real frames from Nigus's own shoots in Addis Ababa. */
+export const bts: { image: ImageKey; title: string }[] = [
+  { image: "bts-studio", title: "Studio set" },
+  { image: "bts-street", title: "Bole, Addis" },
+  { image: "bts-monitor", title: "Framing" },
+  { image: "bts-crew", title: "Blocking" },
+  { image: "bts-rig", title: "Rig check" },
+  { image: "bts-lunch", title: "Injera break" },
+];
+
+export const clients = [
+  { file: "gm_furniture", name: "GM Furniture", w: 209, h: 160 },
+  { file: "rama_property_marketing", name: "Rama Property Marketing", w: 155, h: 160 },
+  { file: "gt_motors", name: "GT Motors", w: 320, h: 92 },
+  { file: "blue_icon", name: "Hadid Creatives", w: 143, h: 160 },
+  { file: "bird_logo", name: "Client logo", w: 144, h: 160 },
+  { file: "yt", name: "Client logo", w: 192, h: 122 },
 ];
 
 export const projectTypes = [

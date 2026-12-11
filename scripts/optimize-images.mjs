@@ -36,9 +36,16 @@ const jobs = {
   "design-gm-roma": ["design-gm-roma.png", [360, 540, 1080]],
   "design-rama-eid": ["design-rama-eid.jpg", [480, 900, 1400]],
   "design-rama-kazanchis": ["design-rama-kazanchis.jpg", [480, 900, 1200]],
-  "bts-set": ["bts-set.jpeg", [480, 900]],
-  "bts-grade": ["bts-grade.jpg", [480, 900]],
-  "bts-aerial": ["bts-aerial.jpg", [480, 900]],
+  "step-discovery": ["step-discovery.jpg", [360, 576]],
+  "step-prep": ["step-prep.jpg", [360, 576]],
+  "step-shoot": ["step-shoot.jpg", [360, 576]],
+  "step-post": ["step-post.jpg", [360, 576]],
+  "bts-studio": ["bts-studio.jpg", [360, 576]],
+  "bts-monitor": ["bts-monitor.jpg", [360, 576]],
+  "bts-crew": ["bts-crew.jpg", [360, 576]],
+  "bts-rig": ["bts-rig.jpg", [360, 576]],
+  "bts-lunch": ["bts-lunch.jpg", [360, 576]],
+  "bts-street": ["bts-street.jpg", [360, 464]],
 };
 
 await mkdir(OUT, { recursive: true });
@@ -60,6 +67,14 @@ for (const [name, [file, widths]] of Object.entries(jobs)) {
   const lqip = await sharp(input).resize(16).blur(1).webp({ quality: 40 }).toBuffer();
   manifest[name].placeholder = `data:image/webp;base64,${lqip.toString("base64")}`;
   manifest[name].ratio = Number(ratio.toFixed(4));
+}
+
+// Client logos: trim transparent edges, fit a 320x160 box
+await mkdir(`${OUT}/clients`, { recursive: true });
+for (const f of ["bird_logo.png", "blue_icon.png", "gm_furniture.png", "gt_motors.png", "rama_property_marketing.png", "yt.webp"]) {
+  const buf = await sharp(path.join(SRC, "clients", f)).trim().toBuffer();
+  const out = sharp(buf).resize(320, 160, { fit: "inside", withoutEnlargement: true });
+  await out.clone().webp({ quality: 88, alphaQuality: 90 }).toFile(`${OUT}/clients/${path.parse(f).name}.webp`);
 }
 
 // Logo: trim transparent edges, export for nav and favicons
