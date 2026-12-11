@@ -1,8 +1,9 @@
-import { process, services } from "@/data/content";
+import Process from "./Process";
+import { services } from "@/data/content";
 
 export default function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="relative border-t border-line py-24 md:py-36">
+    <section id="services" aria-labelledby="services-title" className="relative border-t border-line py-16 md:py-32">
       <div className="container">
         <header className="mb-14 grid gap-6 md:mb-20 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
@@ -36,26 +37,7 @@ export default function Services() {
           ))}
         </ol>
 
-        {/* Process drawn as an edit timeline */}
-        <div className="mt-24 md:mt-32" data-reveal>
-          <div className="mb-6 flex items-baseline justify-between">
-            <h3 className="eyebrow">How a project runs</h3>
-          </div>
-          <div className="glass relative overflow-hidden rounded-2xl p-4 md:p-6">
-            <ol className="grid gap-2 md:grid-cols-5">
-              {process.map((p, i) => (
-                <li
-                  key={p.step}
-                  className={`relative rounded-md border px-4 py-4 md:min-h-[8.5rem] ${
-                    i === 2 ? "border-signal/60 bg-signal/[0.12]" : "border-line bg-white/[0.03]"
-                  }`}
-                >
-                  <p className="display text-2xl">{p.step}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
+        <Process />
       </div>
     </section>
   );

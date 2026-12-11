@@ -430,6 +430,71 @@
   animation: drop 1.8s cubic-bezier(0.7, 0, 0.2, 1) infinite;
 }
 
+/* ---------- Process timeline ---------- */
+.timeline-head {
+  left: calc(1.25rem + (100% - 2.5rem) * var(--p, 0));
+  transition: left 0.15s linear;
+  box-shadow: 0 0 12px rgba(252, 203, 0, 0.7);
+}
+.timeline-played {
+  clip-path: inset(0 calc(100% - 100% * var(--p, 0)) 0 0);
+}
+.timeline-fill {
+  height: calc(100% * var(--p, 0));
+  box-shadow: 0 0 10px rgba(252, 203, 0, 0.6);
+}
+.clip-thumb {
+  transition: filter 0.6s ease, opacity 0.6s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.clip.is-on .clip-thumb {
+  transform: scale(1.06);
+}
+.clip.is-on {
+  box-shadow: 0 0 0 1px rgba(252, 203, 0, 0.35), 0 18px 40px -20px rgba(252, 203, 0, 0.35);
+}
+
+/* ---------- Clients ---------- */
+.client-tile img {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.client-tile:hover img {
+  transform: scale(1.1);
+}
+
+.on-touch {
+  display: none;
+}
+@media (hover: none) {
+  .on-hover {
+    display: none;
+  }
+  .on-touch {
+    display: inline;
+  }
+}
+
+/* ---------- Swipe rows on phones ---------- */
+@media (max-width: 767px) {
+  .swipe {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .swipe::-webkit-scrollbar {
+    display: none;
+  }
+  .swipe > li {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+}
+
 /* ---------- Work showcase ---------- */
 .work-media {
   isolation: isolate;

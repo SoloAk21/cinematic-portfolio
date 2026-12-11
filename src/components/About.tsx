@@ -1,5 +1,3 @@
-import Img from "./Img";
-import { site } from "@/data/content";
 
 const roles = [
   ["Cinematographer", "Camera, light, composition"],
@@ -11,34 +9,20 @@ const roles = [
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative border-t border-line py-24 md:py-36">
-      <div className="container grid gap-14 md:grid-cols-12 md:gap-6">
-        <div className="md:col-span-5 lg:col-span-4" data-reveal>
-          <figure className="frame-marks relative overflow-hidden rounded-lg">
-            <Img
-              name="portrait"
-              alt={`Portrait of ${site.name}`}
-              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 42vw, 100vw"
-              className="aspect-[4/5] w-full object-cover object-top grayscale-[35%]"
-            />
-            <figcaption className="meta absolute bottom-4 left-4 right-4 flex justify-between text-paper">
-              <span>{site.name}</span>
-              <span>Addis Ababa</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div className="md:col-span-7 md:col-start-6 lg:col-span-7 lg:col-start-6">
-          <p className="eyebrow mb-5" data-reveal>About</p>
+    <section id="about" aria-labelledby="about-title" className="relative border-t border-line py-16 md:py-32">
+      <div className="container grid gap-10 md:grid-cols-12 md:gap-6">
+        <div className="md:col-span-5">
+          <p className="eyebrow mb-4" data-reveal>About</p>
           <h2 id="about-title" className="display text-display-md" data-reveal="mask">
             I shoot it, cut it <br className="hidden sm:block" />
             and <span className="text-signal">grade it.</span>
           </h2>
-          <p className="mt-10 max-w-lg text-lg leading-relaxed text-paper-dim" data-reveal>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-paper-dim md:mt-8" data-reveal>
             Cinematographer and editor in Addis Ababa, making films for brands people actually finish watching.
           </p>
-
-          <dl className="mt-14 border-t border-line" data-reveal>
+        </div>
+        <div className="md:col-span-7 md:pt-2">
+          <dl className="border-t border-line" data-reveal>
             {roles.map(([role, detail], i) => (
               <div key={role} className="group grid grid-cols-[2.5rem_1fr] items-baseline gap-4 border-b border-line py-4 sm:grid-cols-[2.5rem_1fr_1fr]">
                 <dt className="contents">
