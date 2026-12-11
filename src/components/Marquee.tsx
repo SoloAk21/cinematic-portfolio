@@ -13,7 +13,7 @@ export default function Marquee() {
     </ul>
   );
   return (
-    <div className="overflow-hidden border-y border-line bg-ink-900 py-5" aria-label="Disciplines">
+    <div className="overflow-hidden bg-ink-900 py-5" aria-label="Disciplines">
       <div className="marquee flex w-max">
         {row(false)}
         {row(true)}

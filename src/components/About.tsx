@@ -9,7 +9,7 @@ const roles = [
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative border-t border-line py-16 md:py-32">
+    <section id="about" aria-labelledby="about-title" className="relative py-16 md:py-28">
       <div className="container grid gap-10 md:grid-cols-12 md:gap-6">
         <div className="md:col-span-5">
           <p className="eyebrow mb-4" data-reveal>About</p>
@@ -22,9 +22,9 @@ export default function About() {
           </p>
         </div>
         <div className="md:col-span-7 md:pt-2">
-          <dl className="border-t border-line" data-reveal>
+          <dl className="grid gap-2" data-reveal>
             {roles.map(([role, detail], i) => (
-              <div key={role} className="group grid grid-cols-[2.5rem_1fr] items-baseline gap-4 border-b border-line py-4 sm:grid-cols-[2.5rem_1fr_1fr]">
+              <div key={role} className="group grid grid-cols-[2.5rem_1fr] items-baseline gap-x-4 gap-y-1 rounded-xl bg-white/[0.035] px-4 py-4 transition-colors duration-300 hover:bg-white/[0.06] sm:grid-cols-[2.5rem_1fr_1fr] md:px-5">
                 <dt className="contents">
                   <span className="meta text-paper-mute" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
                   <span className="display text-2xl transition-colors duration-300 group-hover:text-signal md:text-3xl">{role}</span>

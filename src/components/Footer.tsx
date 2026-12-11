@@ -3,7 +3,7 @@ import { site, socials } from "@/data/content";
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-ink-900 pt-16">
+    <footer className="relative overflow-hidden bg-ink-900 pt-16">
       <div className="container">
         <div className="grid gap-10 pb-12 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -38,7 +38,7 @@ export default function Footer() {
       >
         Nigus Dawit
       </p>
-      <div className="container flex flex-wrap justify-between gap-2 border-t border-line py-6">
+      <div className="container flex flex-wrap justify-between gap-2 py-6">
         <p className="meta" suppressHydrationWarning>© {year} {site.name}</p>
         <p className="meta">{site.role}</p>
       </div>

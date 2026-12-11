@@ -363,6 +363,19 @@
   }
 }
 
+/* ---------- Quick chat (phones) ---------- */
+.quick-chat {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.quick-chat.is-on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
 /* ---------- Work showcase ---------- */
 .work-media {
   isolation: isolate;
