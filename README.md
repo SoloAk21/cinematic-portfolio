@@ -1,73 +1,38 @@
-# Welcome to your Lovable project
+# Nigus Dawit — portfolio
 
-## Project info
+One-page portfolio for Nigus Dawit, cinematographer and video editor. Live at https://www.nigusdawit.com.
 
-**URL**: https://lovable.dev/projects/23c039b8-d697-45cc-9ccb-b730a33aad20
+## Stack
 
-## How can I edit this code?
+Vite + TypeScript + Tailwind, with Preact serving the React API (about 19 KB of JavaScript, gzip).
+The page is pre-rendered to static HTML at build time, so it paints before any script runs.
+The contact form uses EmailJS, loaded only when someone sends a message.
 
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/23c039b8-d697-45cc-9ccb-b730a33aad20) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Commands
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev        # local dev server on :8080
+npm run build      # type-check, build, pre-render to dist/
+npm test           # smoke checks on dist/ (metadata, missing files, JS and image budgets)
+npm run lint
+npm run images     # regenerate public/img/* from assets-src/ (AVIF + WebP, favicons, og-image)
 ```
 
-**Edit a file directly in GitHub**
+## Editing content
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+All copy, projects, services and links live in `src/data/content.ts`.
+To add a project: put the original image in `assets-src/`, add it to `jobs` in
+`scripts/optimize-images.mjs`, run `npm run images`, then add the project entry.
 
-**Use GitHub Codespaces**
+## Design system
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+- Colours: ink `#0A0A0A`, paper `#EEEBE4`, signal yellow `#FCCB00` (sampled from the logo). Yellow is for accents only.
+- Type: Archivo variable (condensed 62% width for display), Instrument Serif italic for accents, JetBrains Mono for metadata. Self-hosted in `public/fonts`.
+- Glass (`.glass`) is used only on chrome: the nav, the process timeline and the contact form.
+- Motion is editing language (masks, wipes, letterbox) and is switched off under `prefers-reduced-motion`.
 
-## What technologies are used for this project?
+## Deploy
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/23c039b8-d697-45cc-9ccb-b730a33aad20) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+GitHub Pages via `.github/workflows/deploy.yml`. Every push to `main` lints, builds, tests and deploys.
+One-time setup: repository Settings → Pages → Source: **GitHub Actions**.

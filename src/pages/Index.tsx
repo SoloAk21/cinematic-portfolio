@@ -1,27 +1,29 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
+import Marquee from "@/components/Marquee";
+import Work from "@/components/Work";
 import About from "@/components/About";
-import Showreel from "@/components/Showreel";
 import Services from "@/components/Services";
 import BehindTheScenes from "@/components/BehindTheScenes";
-import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { useReveal } from "@/hooks/useReveal";
 
-const Index = () => {
+export default function Index() {
+  useReveal();
   return (
-    <div className="smooth-scroll">
+    <>
       <Navigation />
-      <Hero />
-      <About />
-      <Showreel />
-      <Services />
-      <BehindTheScenes />
-      {/* <Testimonials /> */}
-      <Contact />
+      <main id="main">
+        <Hero />
+        <Marquee />
+        <Work />
+        <About />
+        <Services />
+        <BehindTheScenes />
+        <Contact />
+      </main>
       <Footer />
-    </div>
+    </>
   );
-};
-
-export default Index;
+}
