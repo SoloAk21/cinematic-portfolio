@@ -33,6 +33,8 @@ export type Project = {
   role: string;
   description: string;
   image: ImageKey;
+  /** A short silent loop that plays on hover (or when scrolled into view on phones). */
+  preview?: string;
   /** Leave out for still graphics: they open as an image instead of a video. */
   video?: { platform: "youtube" | "tiktok"; id: string };
   pdf?: { label: string; url: string };
@@ -111,6 +113,7 @@ export const projects: Project[] = [
   },
   {
     id: "melkam-addis-amet",
+    preview: "/previews/melkam-addis-amet.mp4",
     title: "Melkam Addis Amet",
     client: "New Year greeting",
     category: "Brand films",
@@ -123,6 +126,7 @@ export const projects: Project[] = [
   },
   {
     id: "addis-after-dark",
+    preview: "/previews/addis-after-dark.mp4",
     title: "Addis After Dark",
     client: "Personal",
     category: "Cinematic & BTS",
@@ -135,6 +139,7 @@ export const projects: Project[] = [
   },
   {
     id: "enku-ask-chatgpt",
+    preview: "/previews/enku-ask-chatgpt.mp4",
     title: "Ask ChatGPT",
     client: "Enku Coffee",
     category: "Commercials",
@@ -147,6 +152,7 @@ export const projects: Project[] = [
   },
   {
     id: "enku-cupping-experience",
+    preview: "/previews/enku-cupping-experience.mp4",
     title: "Cupping Experience",
     client: "Enku Coffee",
     category: "Commercials",
@@ -159,6 +165,7 @@ export const projects: Project[] = [
   },
   {
     id: "enku-lab-services",
+    preview: "/previews/enku-lab-services.mp4",
     title: "Lab Services",
     client: "Enku Coffee",
     category: "Commercials",
@@ -171,6 +178,7 @@ export const projects: Project[] = [
   },
   {
     id: "gm-workshop",
+    preview: "/previews/gm-workshop.mp4",
     title: "The Workshop",
     client: "GM Furniture",
     category: "Commercials",
@@ -195,6 +203,7 @@ export const projects: Project[] = [
   },
   {
     id: "print-memories",
+    preview: "/previews/print-memories.mp4",
     title: "Memories in Print",
     client: "Print studio",
     category: "Commercials",
@@ -207,6 +216,7 @@ export const projects: Project[] = [
   },
   {
     id: "taptap-send",
+    preview: "/previews/taptap-send.mp4",
     title: "Sent in Seconds",
     client: "Taptap Send",
     category: "Commercials",
@@ -219,6 +229,7 @@ export const projects: Project[] = [
   },
   {
     id: "nardi-sales-first",
+    preview: "/previews/nardi-sales-first.mp4",
     title: "Sales First",
     client: "Nardi",
     category: "Motion graphics",
@@ -231,6 +242,7 @@ export const projects: Project[] = [
   },
   {
     id: "nigus-logo-reveal",
+    preview: "/previews/nigus-logo-reveal.mp4",
     title: "Logo Reveal",
     client: "Nigus Media",
     category: "Motion graphics",
@@ -243,6 +255,7 @@ export const projects: Project[] = [
   },
   {
     id: "street-setup",
+    preview: "/previews/street-setup.mp4",
     title: "Street Setup",
     client: "Behind the scenes",
     category: "Cinematic & BTS",
@@ -255,6 +268,7 @@ export const projects: Project[] = [
   },
   {
     id: "eid-mubarak",
+    preview: "/previews/eid-mubarak.mp4",
     title: "Eid Mubarak",
     client: "GM Furniture",
     category: "Brand films",
@@ -267,6 +281,7 @@ export const projects: Project[] = [
   },
   {
     id: "cherry-giveaway",
+    preview: "/previews/cherry-giveaway.mp4",
     title: "Your Giveaway Sofa",
     client: "Cherry Sofa · GM Furniture",
     category: "Motion graphics",
@@ -279,6 +294,7 @@ export const projects: Project[] = [
   },
   {
     id: "studio-day",
+    preview: "/previews/studio-day.mp4",
     title: "Studio Day",
     client: "Behind the scenes",
     category: "Cinematic & BTS",

@@ -17,9 +17,17 @@ export default function Navigation() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
+    // Track every section in the middle band, so a section that never left it (e.g. after the work
+    // filter changes the page height) becomes active again when its neighbour leaves.
+    const inBand = new Set<string>();
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+        for (const e of entries) {
+          if (e.isIntersecting) inBand.add(e.target.id);
+          else inBand.delete(e.target.id);
+        }
+        const last = entries.filter((e) => e.isIntersecting).pop()?.target.id ?? [...inBand].pop();
+        if (last) setActive(last);
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
