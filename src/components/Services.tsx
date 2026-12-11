@@ -40,15 +40,8 @@ export default function Services() {
         <div className="mt-24 md:mt-32" data-reveal>
           <div className="mb-6 flex items-baseline justify-between">
             <h3 className="eyebrow">How a project runs</h3>
-            <span className="meta hidden sm:block">Seq 01 · 5 clips</span>
           </div>
           <div className="glass relative overflow-hidden rounded-2xl p-4 md:p-6">
-            {/* ruler */}
-            <div aria-hidden className="meta mb-4 hidden grid-cols-5 text-paper-mute md:grid">
-              {process.map((_, i) => (
-                <span key={i} className="border-l border-line pl-2 tabular-nums">00:0{i}:00:00</span>
-              ))}
-            </div>
             <ol className="grid gap-2 md:grid-cols-5">
               {process.map((p, i) => (
                 <li
@@ -57,25 +50,10 @@ export default function Services() {
                     i === 2 ? "border-signal/60 bg-signal/[0.12]" : "border-line bg-white/[0.03]"
                   }`}
                 >
-                  <span className="meta text-paper-mute">V1 · {String(i + 1).padStart(2, "0")}</span>
-                  <p className="display mt-2 text-2xl">{p.step}</p>
+                  <p className="display text-2xl">{p.step}</p>
                 </li>
               ))}
             </ol>
-            {/* audio track */}
-            <div aria-hidden className="mt-2 hidden h-8 items-center gap-[3px] overflow-hidden rounded-md border border-line bg-white/[0.02] px-3 md:flex">
-              {Array.from({ length: 260 }, (_, i) => (
-                <span
-                  key={i}
-                  className="w-[2px] shrink-0 rounded-full bg-paper/25"
-                  style={{ height: `${20 + Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.13)) * 70}%` }}
-                />
-              ))}
-            </div>
-            {/* playhead */}
-            <span aria-hidden className="pointer-events-none absolute bottom-0 top-0 hidden w-px bg-signal md:block" style={{ left: "50%" }}>
-              <span className="absolute -left-[5px] top-0 h-0 w-0 border-x-[5px] border-t-[7px] border-x-transparent border-t-signal" />
-            </span>
           </div>
         </div>
       </div>
