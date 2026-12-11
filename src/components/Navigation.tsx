@@ -1,579 +1,138 @@
-// src/components/Navigation.tsx
-"use client";
+import { useEffect, useState } from "react";
 
-import { useState, useEffect, useRef, useCallback } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useTransform,
-  useMotionValue,
-  useSpring,
-} from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Menu, X, Play, Mail, Video, Camera, Sparkles } from "lucide-react";
-import LogoImage from "@/assets/logo.png";
+const links = [
+  { id: "work", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "services", label: "Services" },
+  { id: "contact", label: "Contact" },
+];
 
-// Types
-interface NavLink {
-  name: string;
-  href: string;
-  icon: React.ComponentType<any>;
-}
+export default function Navigation() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string>("");
 
-interface Particle {
-  id: number;
-  size: number;
-  x: number;
-  y: number;
-  duration: number;
-  delay: number;
-}
-
-// Debounce utility
-const debounce = <T extends (...args: any[]) => void>(
-  func: T,
-  wait: number,
-): ((...args: Parameters<T>) => void) => {
-  let timeout: NodeJS.Timeout;
-  return (...args: Parameters<T>) => {
-    clearTimeout(timeout);
-    timeout = setTimeout(() => func(...args), wait);
-  };
-};
-
-const Navigation = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeHover, setActiveHover] = useState<string | null>(null);
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
-
-  const navRef = useRef<HTMLElement>(null);
-  const { scrollY } = useScroll();
-
-  // Enhanced scroll transforms
-  const blurAmount = useTransform(scrollY, [0, 100], [0, 50]);
-  const navY = useTransform(scrollY, [0, 100], [0, 0]);
-  const borderOpacity = useTransform(scrollY, [0, 50], [0, 1]);
-
-  // Mouse tracking for interactive effects
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const cursorX = useSpring(mouseX, { damping: 30, stiffness: 400 });
-  const cursorY = useSpring(mouseY, { damping: 30, stiffness: 400 });
-
-  const navLinks: NavLink[] = [
-    { name: "About", href: "#about", icon: Camera },
-    { name: "Showreel", href: "#showreel", icon: Play },
-    { name: "Services", href: "#services", icon: Video },
-    { name: "Contact", href: "#contact", icon: Mail },
-  ];
-
-  // Enhanced scroll handler
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
 
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setIsVisible(false);
-      } else {
-        setIsVisible(true);
-      }
-
-      setIsScrolled(currentScrollY > 20);
-      setLastScrollY(currentScrollY);
-    };
-
-    const debouncedScroll = debounce(handleScroll, 10);
-    window.addEventListener("scroll", debouncedScroll, { passive: true });
-
-    return () => window.removeEventListener("scroll", debouncedScroll);
-  }, [lastScrollY]);
-
-  // Touch device detection
-  useEffect(() => {
-    setIsTouchDevice("ontouchstart" in window || navigator.maxTouchPoints > 0);
-  }, []);
-
-  // Enhanced mouse move with debouncing
-  const handleMouseMove = useCallback(
-    debounce((event: React.MouseEvent) => {
-      if (!navRef.current || isTouchDevice) return;
-
-      const rect = navRef.current.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width;
-      const y = (event.clientY - rect.top) / rect.height;
-
-      mouseX.set(x * 100);
-      mouseY.set(y * 100);
-    }, 16),
-    [isTouchDevice],
-  );
-
-  // Fixed scroll to section function
-  const scrollToSection = useCallback((href: string) => {
-    // Prevent default behavior for hash links
-    const element = document.querySelector(href);
-    if (element) {
-      // Calculate the exact scroll position
-      const elementRect = element.getBoundingClientRect();
-      const absoluteElementTop = elementRect.top + window.pageYOffset;
-      const navHeight = navRef.current?.offsetHeight || 0;
-
-      // Calculate the target scroll position
-      const targetScrollPosition = absoluteElementTop - navHeight;
-
-      // Use requestAnimationFrame for smooth scrolling
-      const startPosition = window.pageYOffset;
-      const distance = targetScrollPosition - startPosition;
-      const duration = 800; // ms
-      let startTime: number | null = null;
-
-      const animateScroll = (currentTime: number) => {
-        if (startTime === null) startTime = currentTime;
-        const timeElapsed = currentTime - startTime;
-        const progress = Math.min(timeElapsed / duration, 1);
-
-        // Easing function (easeInOutCubic)
-        const easeInOutCubic = (t: number) =>
-          t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-        const easedProgress = easeInOutCubic(progress);
-        window.scrollTo(0, startPosition + distance * easedProgress);
-
-        if (timeElapsed < duration) {
-          requestAnimationFrame(animateScroll);
-        }
-      };
-
-      requestAnimationFrame(animateScroll);
-    }
-
-    // Close mobile menu if open
-    setIsMobileMenuOpen(false);
-  }, []);
-
-  // Handle hash link clicks
-  useEffect(() => {
-    const handleHashClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      const anchor = target.closest('a[href^="#"]');
-
-      if (anchor) {
-        e.preventDefault();
-        const href = anchor.getAttribute("href");
-        if (href && href !== "#") {
-          scrollToSection(href);
-        }
-      }
-    };
-
-    document.addEventListener("click", handleHashClick);
-    return () => document.removeEventListener("click", handleHashClick);
-  }, [scrollToSection]);
-
-  // Keyboard navigation handler
-  const handleKeyDown = useCallback(
-    (event: React.KeyboardEvent, href: string) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        scrollToSection(href);
-      }
-    },
-    [scrollToSection],
-  );
-
-  // Enhanced animations
-  const menuVariants = {
-    closed: {
-      opacity: 0,
-      height: 0,
-      transition: {
-        duration: 0.4,
-        ease: [0.4, 0, 0.2, 1],
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
       },
-    },
-    open: {
-      opacity: 1,
-      height: "auto",
-      transition: {
-        duration: 0.5,
-        ease: [0.4, 0, 0.2, 1],
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const navItemVariants = {
-    hidden: { opacity: 0, x: -20 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: {
-        duration: 0.4,
-        ease: "easeOut",
-      },
-    },
-    hover: {
-      scale: 1.05,
-      y: -2,
-      transition: {
-        type: "spring",
-        stiffness: 400,
-        damping: 17,
-      },
-    },
-  };
-
-  // Enhanced particles for navigation
-  const navParticles: Particle[] = [...Array(8)].map((_, i) => ({
-    id: i,
-    size: Math.random() * 2 + 1,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    duration: 6 + Math.random() * 8,
-    delay: i * 0.3,
-  }));
-
-  // Clean up motion values
-  useEffect(() => {
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    ["home", ...links.map((l) => l.id)].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
     return () => {
-      mouseX.clearListeners();
-      mouseY.clearListeners();
+      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
     };
   }, []);
 
-  // Hover props for touch devices
-  const hoverProps = !isTouchDevice
-    ? {
-        whileHover: "hover",
-        onHoverStart: () => setActiveHover,
-        onHoverEnd: () => setActiveHover(null),
-      }
-    : {};
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <motion.header
-      ref={navRef}
-      className="fixed top-0 left-0 right-0 z-50 transform-gpu"
-      initial={{ y: 0 }}
-      animate={{ y: isVisible ? 0 : -100 }}
-      transition={{ duration: 0.4, ease: "easeInOut" }}
-      style={{
-        y: navY,
-        background: isScrolled ? "#000000" : "transparent",
-        backdropFilter: isScrolled ? `blur(${blurAmount}px)` : "none",
-      }}
-      onMouseMove={handleMouseMove}
-    >
-      {/* Enhanced Animated Border Bottom */}
-      <motion.div
-        className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
-        style={{ opacity: borderOpacity }}
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: isScrolled ? 1 : 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-      />
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-5">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-signal focus:px-4 focus:py-2 focus:text-ink"
+      >
+        Skip to content
+      </a>
+      <nav
+        aria-label="Primary"
+        className={`mx-auto flex h-14 max-w-[1440px] items-center justify-between rounded-full pl-4 pr-1.5 transition-[background-color,border-color,box-shadow] duration-500 md:pl-6 ${
+          scrolled || open ? "glass" : "border border-transparent"
+        }`}
+      >
+        <a href="#home" className="flex items-center gap-3" aria-label="Nigus Dawit, back to top">
+          <picture>
+            <source srcSet="/img/logo-96.webp" type="image/webp" />
+            <img src="/img/logo-96.png" alt="" width={112} height={96} className="h-8 w-auto" />
+          </picture>
+          <span className="hidden font-mono text-micro uppercase text-paper sm:inline">Nigus Dawit</span>
+        </a>
 
-      {/* Navigation Particles */}
-      {isScrolled && (
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {navParticles.map((particle) => (
-            <motion.span
-              key={particle.id}
-              className="absolute bg-primary/20 rounded-full"
-              style={{
-                width: particle.size,
-                height: particle.size,
-                top: `${particle.y}%`,
-                left: `${particle.x}%`,
-              }}
-              animate={{
-                opacity: [0.1, 0.4, 0.1],
-                y: [-10, 20],
-              }}
-              transition={{
-                duration: particle.duration,
-                repeat: Infinity,
-                repeatType: "mirror",
-                delay: particle.delay,
-              }}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* Dynamic Glow Effect */}
-      <motion.div
-        className="absolute inset-0 pointer-events-none"
-        animate={{
-          background: [
-            "radial-gradient(circle at 30% 0%, rgba(212,175,55,0.08) 0%, transparent 50%)",
-            "radial-gradient(circle at 70% 0%, rgba(212,175,55,0.05) 0%, transparent 50%)",
-            "radial-gradient(circle at 30% 0%, rgba(212,175,55,0.08) 0%, transparent 50%)",
-          ],
-        }}
-        transition={{ duration: 6, repeat: Infinity }}
-      />
-
-      <nav className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          {/* Enhanced Logo with Hero-style Effects */}
-          <motion.button
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="group relative flex items-center gap-3 overflow-hidden"
-            whileHover={{ scale: 1.05, y: -1 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 400, damping: 17 }}
-            aria-label="Scroll to top"
-          >
-            <motion.div className="relative">
-              <img
-                src={LogoImage}
-                alt="Nigus Dawit Logo"
-                className="h-14 w-auto object-contain"
-              />
-
-              {/* Logo Glow Effect */}
-              <motion.div
-                className="absolute inset-0 bg-primary/30 rounded-full blur-lg -z-10"
-                initial={{ scale: 0.8, opacity: 0 }}
-                whileHover={{ scale: 1.3, opacity: 0.6 }}
-                transition={{ duration: 0.4 }}
-              />
-            </motion.div>
-          </motion.button>
-
-          {/* Enhanced Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-6">
-            {navLinks.map((link) => (
-              <motion.button
-                key={link.name}
-                onClick={() => scrollToSection(link.href)}
-                onKeyDown={(e) => handleKeyDown(e, link.href)}
-                className="text-foreground/80 hover:text-primary font-medium relative py-3 px-4 group"
-                variants={navItemVariants}
-                initial="hidden"
-                animate="visible"
-                {...hoverProps}
-                transition={{ duration: 0.3 }}
-                tabIndex={0}
-                role="button"
-                aria-label={`Navigate to ${link.name} section`}
+        <ul className="hidden items-center gap-1 md:flex">
+          {links.map((l) => (
+            <li key={l.id}>
+              <a
+                href={`#${l.id}`}
+                aria-current={active === l.id ? "location" : undefined}
+                className={`relative rounded-full px-4 py-2 font-mono text-micro uppercase transition-colors duration-300 hover:text-paper ${
+                  active === l.id ? "text-paper" : "text-paper-dim"
+                }`}
               >
-                <div className="flex items-center gap-2 relative z-10">
-                  <link.icon className="h-4 w-4 opacity-70 group-hover:opacity-100 transition-opacity" />
-                  <span>{link.name}</span>
-                </div>
-
-                {/* Enhanced Underline Animation */}
-                <motion.span
-                  className="absolute bottom-2 left-4 right-4 h-0.5 bg-gradient-to-r from-primary to-yellow-200 rounded-full"
-                  initial={{ scaleX: 0, originX: 0 }}
-                  animate={{ scaleX: activeHover === link.name ? 1 : 0 }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
-                />
-
-                {/* Glass Morphism Background */}
-                <motion.span
-                  className="absolute inset-0 bg-background/10 backdrop-blur-md rounded-xl border border-primary/10 -z-10"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: activeHover === link.name ? 1 : 0 }}
-                  transition={{ duration: 0.3 }}
-                />
-
-                {/* Particle Sparkle on Hover */}
-                {activeHover === link.name && (
-                  <motion.div
-                    className="absolute -top-1 -right-1 text-primary"
-                    initial={{ scale: 0, rotate: 0 }}
-                    animate={{ scale: 1, rotate: 180 }}
-                    exit={{ scale: 0, rotate: 0 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <Sparkles className="h-3 w-3" />
-                  </motion.div>
+                {active === l.id && (
+                  <span aria-hidden className="absolute left-1.5 top-1/2 h-1 w-1 -translate-y-1/2 rounded-full bg-signal" />
                 )}
-              </motion.button>
-            ))}
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-            {/* Enhanced CTA Button - Matching Hero Style */}
-            <motion.div
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 400, damping: 17 }}
-            >
-              <Button
-                onClick={() => scrollToSection("#contact")}
-                className="relative bg-gradient-to-r from-primary to-yellow-400 hover:from-primary/90 hover:to-yellow-400/90 text-primary-foreground font-semibold px-8 py-3 rounded-2xl shadow-2xl group overflow-hidden border-2 border-primary/30 min-w-[140px]"
-                aria-label="Start a project with Nigus Dawit"
-              >
-                {/* Animated Shine Effect */}
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12"
-                  initial={{ x: "-100%" }}
-                  whileHover={{ x: "100%" }}
-                  transition={{ duration: 0.8 }}
-                />
-
-                <span className="relative z-10 flex items-center gap-2">
-                  <Mail className="h-4 w-4" />
-                  Let's Create
-                </span>
-
-                {/* Continuous Glow Animation */}
-                <motion.div
-                  className="absolute inset-0 rounded-2xl border-2 border-primary/40"
-                  animate={{
-                    boxShadow: [
-                      "0 0 20px rgba(212,175,55,0.4)",
-                      "0 0 40px rgba(212,175,55,0.8)",
-                      "0 0 20px rgba(212,175,55,0.4)",
-                    ],
-                  }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                />
-              </Button>
-            </motion.div>
-          </div>
-
-          {/* Enhanced Mobile Menu Button */}
-          <motion.button
-            className="lg:hidden text-foreground hover:text-primary transition-colors relative p-3 rounded-xl bg-background/10 backdrop-blur-md border border-primary/10"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
-            aria-expanded={isMobileMenuOpen}
-            whileHover={{
-              scale: 1.05,
-              backgroundColor: "rgba(212,175,55,0.1)",
-            }}
-            whileTap={{ scale: 0.9 }}
+        <div className="flex items-center gap-2">
+          <a href="#contact" className="btn-signal hidden !py-3 sm:inline-flex">
+            Book a shoot
+          </a>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="grid h-11 w-11 place-items-center rounded-full border border-line md:hidden"
           >
-            <motion.div
-              animate={isMobileMenuOpen ? "open" : "closed"}
-              initial={false}
-              className="relative"
-            >
-              {isMobileMenuOpen ? (
-                <X size={24} className="relative z-10" />
-              ) : (
-                <Menu size={24} className="relative z-10" />
-              )}
-            </motion.div>
-
-            {/* Animated Border */}
-            <motion.div
-              className="absolute inset-0 border-2 border-primary/30 rounded-xl"
-              animate={{
-                scale: [1, 1.1, 1],
-                opacity: [0.5, 0.8, 0.5],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-              }}
-            />
-          </motion.button>
+            <span className="relative block h-3 w-5" aria-hidden>
+              <span
+                className={`absolute left-0 h-px w-5 bg-paper transition-transform duration-300 ease-cut ${
+                  open ? "top-1.5 rotate-45" : "top-0"
+                }`}
+              />
+              <span
+                className={`absolute left-0 h-px w-5 bg-paper transition-transform duration-300 ease-cut ${
+                  open ? "top-1.5 -rotate-45" : "top-3"
+                }`}
+              />
+            </span>
+          </button>
         </div>
-
-        {/* Enhanced Mobile Menu */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              variants={menuVariants}
-              initial="closed"
-              animate="open"
-              exit="closed"
-              className="lg:hidden overflow-hidden bg-background/95 backdrop-blur-2xl rounded-2xl mt-4 border border-primary/20 shadow-2xl"
-              role="dialog"
-              aria-label="Mobile navigation menu"
-            >
-              <div className="flex flex-col gap-2 p-4">
-                {navLinks.map((link, index) => (
-                  <motion.button
-                    key={link.name}
-                    onClick={() => scrollToSection(link.href)}
-                    onKeyDown={(e) => handleKeyDown(e, link.href)}
-                    className="text-foreground hover:text-primary transition-colors font-medium text-left py-4 px-6 rounded-xl hover:bg-primary/5 relative overflow-hidden group"
-                    variants={navItemVariants}
-                    initial="hidden"
-                    animate="visible"
-                    transition={{ delay: index * 0.1 }}
-                    tabIndex={0}
-                    role="button"
-                    aria-label={`Navigate to ${link.name} section`}
-                  >
-                    <div className="flex items-center gap-3 relative z-10">
-                      <link.icon className="h-5 w-5 opacity-70" />
-                      <span className="text-lg">{link.name}</span>
-                    </div>
-
-                    {/* Mobile Menu Item Background Effect */}
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent -z-10 rounded-xl"
-                      initial={{ scaleX: 0 }}
-                      whileHover={{ scaleX: 1 }}
-                      transition={{ duration: 0.4 }}
-                    />
-
-                    {/* Mobile Underline */}
-                    <motion.div
-                      className="absolute bottom-2 left-6 right-6 h-0.5 bg-gradient-to-r from-primary to-transparent rounded-full"
-                      initial={{ scaleX: 0 }}
-                      whileHover={{ scaleX: 1 }}
-                      transition={{ duration: 0.3 }}
-                    />
-                  </motion.button>
-                ))}
-
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.4 }}
-                  className="pt-4"
-                >
-                  <Button
-                    onClick={() => scrollToSection("#contact")}
-                    onKeyDown={(e) => handleKeyDown(e, "#contact")}
-                    className="w-full bg-gradient-to-r from-primary to-yellow-400 hover:from-primary/90 hover:to-yellow-400/90 text-primary-foreground font-semibold py-4 rounded-xl shadow-2xl relative overflow-hidden border-2 border-primary/30"
-                    tabIndex={0}
-                    role="button"
-                  >
-                    {/* Shine Effect */}
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12"
-                      initial={{ x: "-100%" }}
-                      whileHover={{ x: "100%" }}
-                      transition={{ duration: 0.8 }}
-                    />
-                    <span className="relative z-10 flex items-center justify-center gap-2">
-                      <Mail className="h-5 w-5" />
-                      Let's Create
-                    </span>
-
-                    {/* Glow Effect */}
-                    <motion.div
-                      className="absolute inset-0 rounded-xl border-2 border-primary/40"
-                      animate={{
-                        boxShadow: [
-                          "0 0 20px rgba(212,175,55,0.4)",
-                          "0 0 40px rgba(212,175,55,0.8)",
-                          "0 0 20px rgba(212,175,55,0.4)",
-                        ],
-                      }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                    />
-                  </Button>
-                </motion.div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </nav>
-    </motion.header>
-  );
-};
 
-export default Navigation;
+      <div
+        id="mobile-menu"
+        hidden={!open}
+        className="glass fixed inset-x-3 top-[4.75rem] rounded-3xl p-6 md:hidden"
+      >
+        <ul className="space-y-1">
+          {links.map((l, i) => (
+            <li key={l.id}>
+              <a
+                href={`#${l.id}`}
+                onClick={() => setOpen(false)}
+                className="flex items-baseline justify-between border-b border-line py-4"
+              >
+                <span className="display text-4xl">{l.label}</span>
+                <span className="meta">0{i + 1}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href="#contact" onClick={() => setOpen(false)} className="btn-signal mt-6 w-full">
+          Book a shoot
+        </a>
+      </div>
+    </header>
+  );
+}
