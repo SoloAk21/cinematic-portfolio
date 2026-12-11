@@ -28,7 +28,7 @@ export default function BehindTheScenes() {
               <Img
                 name={b.image}
                 alt={b.title}
-                sizes={i === 0 ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 50vw"}
+                sizes={i === 0 ? "(min-width: 768px) 66vw, 100vw" : i === spans.length - 1 ? "(min-width: 768px) 33vw, 100vw" : "(min-width: 768px) 33vw, 50vw"}
                 className={`h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06] ${i === spans.length - 1 ? "object-[50%_18%]" : ""}`}
               />
               <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />

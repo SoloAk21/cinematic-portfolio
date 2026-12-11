@@ -40,12 +40,12 @@ const jobs = {
   "step-prep": ["step-prep.jpg", [360, 576]],
   "step-shoot": ["step-shoot.jpg", [360, 576]],
   "step-post": ["step-post.jpg", [360, 576]],
-  "bts-studio": ["bts-studio.jpg", [360, 576]],
-  "bts-monitor": ["bts-monitor.jpg", [360, 576]],
-  "bts-crew": ["bts-crew.jpg", [360, 576]],
-  "bts-rig": ["bts-rig.jpg", [360, 576]],
-  "bts-playback": ["bts-playback.jpg", [360, 576]],
-  "bts-street": ["bts-street.jpg", [360, 464]],
+  "bts-studio": ["bts-studio.jpg", [480, 800, 1152]],
+  "bts-monitor": ["bts-monitor.jpg", [480, 800, 1152]],
+  "bts-crew": ["bts-crew.jpg", [480, 800, 1152]],
+  "bts-rig": ["bts-rig.jpg", [480, 800, 1152]],
+  "bts-playback": ["bts-playback.jpg", [480, 800, 1152]],
+  "bts-street": ["bts-street.jpg", [480, 800, 1152]],
 };
 
 await mkdir(OUT, { recursive: true });
