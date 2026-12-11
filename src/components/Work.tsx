@@ -11,6 +11,40 @@ const filters: Filter[] = ["All", ...categories];
 const countOf = (f: Filter) => (f === "All" ? ready.length : ready.filter((p) => p.category === f).length);
 const pad = (n: number) => String(n).padStart(2, "0");
 
+/** "Cherry Sofa · GM Furniture" belongs to GM Furniture: the company is the last part. */
+const company = (p: Project) => p.client.split("·").pop()!.trim().toLowerCase();
+
+/** Can these items still be ordered so no company appears twice in a row, after `prev`? */
+function feasible(rest: Project[], prev: string | null) {
+  const n = rest.length;
+  if (!n) return true;
+  const counts = new Map<string, number>();
+  rest.forEach((p) => counts.set(company(p), (counts.get(company(p)) ?? 0) + 1));
+  const half = Math.ceil(n / 2);
+  for (const [k, c] of counts) {
+    if (c > half) return false;
+    if (c === half && n % 2 === 1 && k === prev) return false;
+  }
+  return true;
+}
+
+/**
+ * Keeps the curated order, but never shows the same company twice in a row: each slot takes the
+ * first item from a different company that still leaves a valid order for the rest.
+ */
+function spread(items: Project[], prev: string | null = null): Project[] {
+  const rest = [...items];
+  const out: Project[] = [];
+  while (rest.length) {
+    let i = rest.findIndex((p, j) => company(p) !== prev && feasible(rest.filter((_, k) => k !== j), company(p)));
+    if (i < 0) i = 0; // impossible to avoid (e.g. one company only): keep the curated order
+    const [next] = rest.splice(i, 1);
+    out.push(next);
+    prev = company(next);
+  }
+  return out;
+}
+
 const aspect = { "16:9": "aspect-video", "9:16": "aspect-[9/16]", "1:1": "aspect-square" } as const;
 
 const embedUrl = (video: NonNullable<Project["video"]>) =>
@@ -303,9 +337,9 @@ export default function Work() {
   const [filter, setFilter] = useState<Filter>("All");
 
   const shown = filter === "All" ? ready : ready.filter((p) => p.category === filter);
-  const films = shown.filter((p) => p.video && p.format === "16:9");
-  const verticals = shown.filter((p) => p.video && p.format !== "16:9");
-  const stills = shown.filter((p) => !p.video);
+  const films = spread(shown.filter((p) => p.video && p.format === "16:9"));
+  const verticals = spread(shown.filter((p) => p.video && p.format !== "16:9"), films.length ? company(films[films.length - 1]) : null);
+  const stills = spread(shown.filter((p) => !p.video), verticals.length ? company(verticals[verticals.length - 1]) : null);
   const labelled = [films, verticals, stills].filter((g) => g.length).length > 1;
 
   // Cards reveal with a staggered shutter wipe as they scroll in; re-run after every filter change.

@@ -229,6 +229,207 @@
   animation: marquee 38s linear infinite;
 }
 
+/* ---------- Hero: name beside a lit portrait ---------- */
+@property --mx {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@property --my {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 30%;
+}
+.hero-name {
+  font-size: clamp(5.2rem, 26vw, 15rem);
+  line-height: 0.8;
+  letter-spacing: -0.015em;
+}
+@media (min-width: 768px) {
+  .hero-name {
+    font-size: clamp(6rem, 15.5vw, 15.5rem);
+  }
+}
+.hero-line {
+  padding-bottom: 0.04em;
+}
+.hero-letter {
+  transition: font-stretch 0.6s cubic-bezier(0.16, 1, 0.3, 1), font-weight 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 0ms, 0ms, var(--d, 0ms);
+}
+.js .hero:not(.is-open) .hero-letter {
+  transform: translateY(105%);
+}
+.hero-fade {
+  transition: opacity 0.9s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js .hero:not(.is-open) .hero-fade {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.hero-grid {
+  background-image: linear-gradient(rgba(238, 235, 228, 0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(238, 235, 228, 0.5) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse 70% 60% at 65% 45%, #000, transparent 75%);
+}
+
+.hero-stage {
+  perspective: 1100px;
+}
+.hero-portrait {
+  --rx: 0deg;
+  --ry: 0deg;
+  --sy: 0px;
+  transform: translate3d(0, var(--sy), 0) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-portrait-card {
+  box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(238, 235, 228, 0.08);
+  transition: clip-path 1.4s cubic-bezier(0.7, 0, 0.2, 1) 0.2s;
+}
+.js .hero-portrait:not(.is-open) .hero-portrait-card {
+  clip-path: inset(50% 0 50% 0 round 1.25rem);
+}
+.hero-portrait-shot {
+  transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+.js .hero-portrait:not(.is-open) .hero-portrait-shot {
+  transform: scale(1.25);
+}
+.hero-portrait.is-hover .hero-portrait-shot {
+  transform: scale(1.04) translate(calc((50% - var(--mx)) * 0.04), calc((50% - var(--my)) * 0.04));
+  transition-duration: 0.8s;
+  transition-delay: 0s;
+}
+/* the photo in shadow... */
+.hero-portrait-base {
+  filter: grayscale(1) brightness(0.55) contrast(1.1);
+}
+/* ...and the same photo in full colour, revealed by a key light at the pointer */
+.hero-portrait-lit {
+  filter: saturate(1.08) contrast(1.04);
+  -webkit-mask-image: radial-gradient(circle min(34vw, 260px) at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.85) 35%, transparent 72%);
+  mask-image: radial-gradient(circle min(34vw, 260px) at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.85) 35%, transparent 72%);
+  transition: --mx 0.6s cubic-bezier(0.16, 1, 0.3, 1), --my 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-portrait-shade {
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.35), transparent 25%, transparent 70%, rgba(10, 10, 10, 0.6));
+  pointer-events: none;
+}
+@keyframes key-light {
+  0%, 100% { --mx: 42%; --my: 26%; }
+  50% { --mx: 60%; --my: 40%; }
+}
+.hero-portrait:not(.is-hover) .hero-portrait-lit {
+  animation: key-light 9s ease-in-out infinite;
+}
+@keyframes scan {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+.hero-scan {
+  animation: scan 5s cubic-bezier(0.6, 0, 0.4, 1) 1.8s infinite;
+  opacity: 0;
+  box-shadow: 0 0 12px rgba(252, 203, 0, 0.8);
+}
+
+/* autofocus box that follows the light */
+.hero-reticle {
+  position: absolute;
+  left: var(--mx);
+  top: var(--my);
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    linear-gradient(#fccb00, #fccb00) 0 0 / 14px 1.5px, linear-gradient(#fccb00, #fccb00) 0 0 / 1.5px 14px,
+    linear-gradient(#fccb00, #fccb00) 100% 0 / 14px 1.5px, linear-gradient(#fccb00, #fccb00) 100% 0 / 1.5px 14px,
+    linear-gradient(#fccb00, #fccb00) 0 100% / 14px 1.5px, linear-gradient(#fccb00, #fccb00) 0 100% / 1.5px 14px,
+    linear-gradient(#fccb00, #fccb00) 100% 100% / 14px 1.5px, linear-gradient(#fccb00, #fccb00) 100% 100% / 1.5px 14px;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.6);
+  transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-portrait.is-hover .hero-reticle {
+  opacity: 1;
+  transform: scale(1);
+}
+.hero-reticle-label {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  white-space: nowrap;
+  color: #fccb00;
+  font-size: 10px;
+}
+.hero-portrait.is-hover {
+  cursor: crosshair;
+}
+.hero-corners {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#fccb00, #fccb00) 0 0 / 22px 1px, linear-gradient(#fccb00, #fccb00) 0 0 / 1px 22px,
+    linear-gradient(#fccb00, #fccb00) 100% 100% / 22px 1px, linear-gradient(#fccb00, #fccb00) 100% 100% / 1px 22px;
+  background-repeat: no-repeat;
+  transform: translateZ(30px);
+  transition: opacity 1s ease 1.2s;
+}
+.js .hero-portrait:not(.is-open) .hero-corners {
+  opacity: 0;
+}
+
+/* rotating badge, overlapping the portrait's lower-left edge */
+.hero-badge {
+  width: 7.5rem;
+  height: 7.5rem;
+  left: -2.25rem;
+  bottom: 12%;
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.7);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease 1.4s;
+}
+.hero-badge:hover {
+  transform: scale(1.08);
+}
+.js .hero:not(.is-open) .hero-badge {
+  opacity: 0;
+}
+@media (max-width: 767px) {
+  .hero-badge {
+    width: 5.75rem;
+    height: 5.75rem;
+    left: -1.25rem;
+    top: 1.5rem;
+    bottom: auto;
+  }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.hero-badge-ring {
+  animation: spin 14s linear infinite;
+}
+.hero-badge:hover .hero-badge-ring {
+  animation-duration: 4s;
+}
+@keyframes drop {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+.hero-scroll-line::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #fccb00;
+  animation: drop 1.8s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+
 /* ---------- Work showcase ---------- */
 .work-media {
   isolation: isolate;
@@ -492,7 +693,17 @@
     transform: none;
     clip-path: none;
   }
-  .tilt {
+  .tilt,
+  .hero-portrait {
     transform: none;
+  }
+  .js .hero .hero-letter,
+  .js .hero .hero-fade,
+  .js .hero .hero-portrait-shot {
+    transform: none;
+    opacity: 1;
+  }
+  .js .hero .hero-portrait-card {
+    clip-path: none;
   }
 }
