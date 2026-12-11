@@ -20,7 +20,7 @@ export const socials: Social[] = [
   { label: "WhatsApp", handle: "+251 92 034 8215", url: "https://wa.me/251920348215" },
 ];
 
-export const categories = ["Commercials", "Brand films", "Motion graphics", "Cinematic & BTS"] as const;
+export const categories = ["Commercials", "Brand films", "Motion graphics", "Cinematic & BTS", "Graphic design"] as const;
 export type Category = (typeof categories)[number];
 
 export type Project = {
@@ -28,12 +28,13 @@ export type Project = {
   title: string;
   client: string;
   category: Category;
-  format: "16:9" | "9:16";
+  format: "16:9" | "9:16" | "1:1";
   duration: string;
   role: string;
   description: string;
   image: ImageKey;
-  video: { platform: "youtube" | "tiktok"; id: string };
+  /** Leave out for still graphics: they open as an image instead of a video. */
+  video?: { platform: "youtube" | "tiktok"; id: string };
   pdf?: { label: string; url: string };
 };
 
@@ -55,6 +56,14 @@ export type ImageKey =
   | "work-addis-after-dark"
   | "work-melkam-addis-amet"
   | "work-street-setup"
+  | "work-cherry-giveaway"
+  | "work-eid-mubarak"
+  | "work-studio-day"
+  | "design-hadid-who"
+  | "design-hadid-bts"
+  | "design-gm-roma"
+  | "design-rama-eid"
+  | "design-rama-kazanchis"
   | "bts-set"
   | "bts-grade"
   | "bts-aerial";
@@ -110,7 +119,7 @@ export const projects: Project[] = [
     role: "Camera · Edit · Grade",
     description: "An Ethiopian New Year message filmed in studio, intercut with the families it celebrates.",
     image: "work-melkam-addis-amet",
-    video: { platform: "youtube", id: "YT_MELKAM" },
+    video: { platform: "youtube", id: "FsLd_9DjF2I" },
   },
   {
     id: "addis-after-dark",
@@ -134,7 +143,7 @@ export const projects: Project[] = [
     role: "Camera · Edit · Motion",
     description: "Someone asks an AI for the best coffee lab in Addis. The answer is Enku.",
     image: "work-enku-ask-chatgpt",
-    video: { platform: "youtube", id: "YT_ENKU_GPT" },
+    video: { platform: "youtube", id: "5GqXBlmSiVo" },
   },
   {
     id: "enku-cupping-experience",
@@ -146,7 +155,7 @@ export const projects: Project[] = [
     role: "Camera · Edit · Motion",
     description: "An invitation to Enku's cupping session for professionals, roasters and coffee buyers.",
     image: "work-enku-cupping-experience",
-    video: { platform: "youtube", id: "YT_ENKU_EVENT" },
+    video: { platform: "youtube", id: "-1xYBceJeOc" },
   },
   {
     id: "enku-lab-services",
@@ -158,7 +167,7 @@ export const projects: Project[] = [
     role: "Camera · Edit · Motion",
     description: "Visual inspection, moisture testing and impurity analysis, explained in seventeen seconds.",
     image: "work-enku-lab-services",
-    video: { platform: "youtube", id: "YT_ENKU_SVC" },
+    video: { platform: "youtube", id: "C9747tUfRAo" },
   },
   {
     id: "gm-workshop",
@@ -170,7 +179,7 @@ export const projects: Project[] = [
     role: "Camera · Edit",
     description: "The workshop crew breaks into a dance routine on the factory floor, ending in the showroom.",
     image: "work-gm-workshop",
-    video: { platform: "youtube", id: "YT_GM" },
+    video: { platform: "youtube", id: "oeifkDal0Jk" },
   },
   {
     id: "showroom-showcase",
@@ -194,7 +203,7 @@ export const projects: Project[] = [
     role: "Camera · Edit",
     description: "An old family photo, restored and printed large, presented straight off the press.",
     image: "work-print-memories",
-    video: { platform: "youtube", id: "YT_PRINT" },
+    video: { platform: "youtube", id: "HlHlKQCYcyY" },
   },
   {
     id: "taptap-send",
@@ -206,7 +215,7 @@ export const projects: Project[] = [
     role: "Camera · Edit · Grade",
     description: "A café argument settled by a transfer that lands before the bill does.",
     image: "work-taptap-send",
-    video: { platform: "youtube", id: "YT_TAPTAP" },
+    video: { platform: "youtube", id: "79cK-oCTO8U" },
   },
   {
     id: "nardi-sales-first",
@@ -218,7 +227,7 @@ export const projects: Project[] = [
     role: "Edit · Motion",
     description: "Talking head meets animated icons: why the metric that matters in digital marketing is sales.",
     image: "work-nardi-sales-first",
-    video: { platform: "youtube", id: "YT_NARDI" },
+    video: { platform: "youtube", id: "m_bzUrQBaSU" },
   },
   {
     id: "nigus-logo-reveal",
@@ -230,7 +239,7 @@ export const projects: Project[] = [
     role: "Motion",
     description: "A three-second animated sting for the studio's own brand.",
     image: "work-nigus-logo-reveal",
-    video: { platform: "youtube", id: "YT_LOGO" },
+    video: { platform: "youtube", id: "Yri1luxikcg" },
   },
   {
     id: "street-setup",
@@ -242,7 +251,98 @@ export const projects: Project[] = [
     role: "Camera",
     description: "Rigging a gimbal shot on a busy Addis street before the talent walks through.",
     image: "work-street-setup",
-    video: { platform: "youtube", id: "YT_BTS" },
+    video: { platform: "youtube", id: "W7ELzB3VtM8" },
+  },
+  {
+    id: "eid-mubarak",
+    title: "Eid Mubarak",
+    client: "GM Furniture",
+    category: "Brand films",
+    format: "9:16",
+    duration: "00:48",
+    role: "Camera · Edit · Grade",
+    description: "A studio Eid greeting: flowers, sweets and a sharp suit, timed to land on the brand's festive end card.",
+    image: "work-eid-mubarak",
+    video: { platform: "youtube", id: "YT_EID" },
+  },
+  {
+    id: "cherry-giveaway",
+    title: "Your Giveaway Sofa",
+    client: "Cherry Sofa · GM Furniture",
+    category: "Motion graphics",
+    format: "9:16",
+    duration: "00:12",
+    role: "Motion",
+    description: "One sofa, six colourways, cycling to the beat for a social giveaway.",
+    image: "work-cherry-giveaway",
+    video: { platform: "youtube", id: "YT_CHERRY" },
+  },
+  {
+    id: "studio-day",
+    title: "Studio Day",
+    client: "Behind the scenes",
+    category: "Cinematic & BTS",
+    format: "9:16",
+    duration: "00:25",
+    role: "Camera · Lighting",
+    description: "Lighting, framing and monitor checks from a full day in the studio.",
+    image: "work-studio-day",
+    video: { platform: "youtube", id: "YT_STUDIO" },
+  },
+  {
+    id: "hadid-who-are-we",
+    title: "Who Are We?",
+    client: "Hadid Creatives",
+    category: "Graphic design",
+    format: "9:16",
+    duration: "Poster",
+    role: "Design",
+    description: "A bold brand-introduction cover for Hadid Creatives' social launch.",
+    image: "design-hadid-who",
+  },
+  {
+    id: "hadid-behind-the-scenes",
+    title: "Behind the Scenes",
+    client: "Hadid Creatives",
+    category: "Graphic design",
+    format: "9:16",
+    duration: "Poster",
+    role: "Design",
+    description: "A scrapbook-style collage cover for the studio's behind-the-scenes series.",
+    image: "design-hadid-bts",
+  },
+  {
+    id: "gm-roma-chair",
+    title: "Roma Chair",
+    client: "GM Furniture",
+    category: "Graphic design",
+    format: "9:16",
+    duration: "Poster",
+    role: "Design",
+    description: "Product launch key art for the Roma chair, built around light, shadow and colour.",
+    image: "design-gm-roma",
+  },
+  {
+    id: "rama-kazanchis",
+    title: "Kazanchis Launch",
+    client: "Rama Property Marketing",
+    category: "Graphic design",
+    format: "1:1",
+    duration: "Post",
+    role: "Design",
+    description: "A real-estate offer post: the tower above the clouds, with the discount and payment terms up front.",
+    image: "design-rama-kazanchis",
+  },
+  {
+    id: "rama-eid",
+    title: "Eid Mubarak",
+    client: "Rama Property Marketing",
+    category: "Graphic design",
+    format: "1:1",
+    duration: "Post",
+    role: "Design",
+    description: "A festive greeting that folds a construction skyline into the crescent moon.",
+    image: "design-rama-eid",
   },
 ];
 

@@ -179,6 +179,91 @@
     "placeholder": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoQAAkAA4BaJbACsAELYME3CdXgAP7yLbUEoGPjoq5IE20K7uJ1tRJ3Vx+f1N2b/g9HfT5G2FTBbEiAAAA=",
     "ratio": 0.5625
   },
+  "work-cherry-giveaway": {
+    "w": 1080,
+    "h": 1920,
+    "widths": [
+      360,
+      540
+    ],
+    "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwAwCdASoQABwALrV2u12jqampiYC0SzgF+cIeBhRhoj81C0eF+AD+78JxruQSBwlkD5B6g2N2l5NobsFo+ZeDfBb9rXWc00USRGnSjULimOqoBq2fo9wibIFgL/LBfQAAAA==",
+    "ratio": 1.7778
+  },
+  "work-eid-mubarak": {
+    "w": 1080,
+    "h": 1920,
+    "widths": [
+      360,
+      540
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoQABwAPu1kqU4ppaOiMAgBMB2JZwDG9CHYTa3OksUT4rpgAP7vvA+WRrEAnp6zb3i5b9d1rx0j2DzNFiBdBXmNbIDYxIP4buAygV7f1yq9Z3xfojjLVXWMAAA=",
+    "ratio": 1.7778
+  },
+  "work-studio-day": {
+    "w": 576,
+    "h": 1024,
+    "widths": [
+      360,
+      540
+    ],
+    "placeholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBACdASoQABwAPu1orU6ppiSiMAgBMB2JZgCdMoR4GIFNCFMEXLxarAAA/q/pldAZLL17JgNbe6W9ij9E6K1DC4TYqzjg3/0nFs/Zl/23Al3k3D1KP+AndnWqFY/3Va4verSln7XEbhskwKNlUIOnoMDgrkfnAAblXMaD6h5RYtAA",
+    "ratio": 1.7778
+  },
+  "design-hadid-who": {
+    "w": 941,
+    "h": 1672,
+    "widths": [
+      360,
+      540,
+      941
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADQBACdASoQABwAPu1iqk2ppaQiMAgBMB2JZgCdMoAKRo232QYz7bg4nXNtCpDOEAD+/NqMCtW3vnKCPhvk7OwskYx4Ok7QEAs2lY9+DeS+8/4Dh9MeGNOyk2DZsnFiLlJaD/scPbIu5mzZ/0LgKNqRja/Q5By66vXRG9TAEK59jLeAAAA=",
+    "ratio": 1.7768
+  },
+  "design-hadid-bts": {
+    "w": 941,
+    "h": 1672,
+    "widths": [
+      360,
+      540,
+      941
+    ],
+    "placeholder": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwAwCdASoQABwAPu1Ct1apoqakGAEwHYlmAJ0AaEAKc8j/lHjg7+4AAP74uguj/q1eq8zw1qa4iNsjG12kWrgNa2YF9+mhlQmQxJG/mngiRSTB7W2+d0fYDlrIfVx0qCilGLwVv2fjxwTO//HE8XIFejewaCtyEL33gaAZPm2wAA==",
+    "ratio": 1.7768
+  },
+  "design-gm-roma": {
+    "w": 1080,
+    "h": 1920,
+    "widths": [
+      360,
+      540,
+      1080
+    ],
+    "placeholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBACdASoQABwAPu1iqk2ppaQiMAgBMB2JbACdMoR8eCbGAw9pdx7tV4wA/q+3PISlgQvLAhFnhzr14FuO6LmXLh5X5npyib9emBjVjdAihqxcQ3YGnlg2FJyb6rU/JSOX8OmUExiDDPStQmOTOYWw3g2lr+7u17gPiyVKKnWlgAAA",
+    "ratio": 1.7778
+  },
+  "design-rama-eid": {
+    "w": 4500,
+    "h": 4500,
+    "widths": [
+      480,
+      900,
+      1400
+    ],
+    "placeholder": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAwAgCdASoQABAAA4BaJYgCdAEPEDEYblL0AAD+6nx5iUZXY8pUXL0yUF2MJBOop0HTx2qtoCnfYwAA",
+    "ratio": 1
+  },
+  "design-rama-kazanchis": {
+    "w": 1200,
+    "h": 1200,
+    "widths": [
+      480,
+      900,
+      1200
+    ],
+    "placeholder": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAQCdASoQABAAA4BaJZQC7AD0Qn/77aAA/rQOiRlGxqDRV3cq9wRkqvnr/L5mDB2Ntyd/x9cAAA==",
+    "ratio": 1
+  },
   "bts-set": {
     "w": 1536,
     "h": 2752,
