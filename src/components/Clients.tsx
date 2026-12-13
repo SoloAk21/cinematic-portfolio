@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import { clients } from "@/data/content";
 
 /** A paper-white board of client logos: 3 × 2 on phones, one row of 6 on desktop. */
@@ -12,7 +13,7 @@ export default function Clients() {
           {clients.map((c, i) => (
             <li key={c.file} className="client-tile group relative aspect-[4/3] rounded-xl bg-paper" style={{ ["--i" as string]: i }}>
               <img
-                src={`/img/clients/${c.file}.webp`}
+                src={asset(`img/clients/${c.file}.webp`)}
                 alt={c.name}
                 width={c.w}
                 height={c.h}

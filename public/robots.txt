@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nigusproduction.netlify.app/sitemap.xml
+Sitemap: https://soloak21.github.io/cinematic-portfolio/sitemap.xml

@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import { useEffect, useState } from "react";
 
 const links = [
@@ -65,8 +66,8 @@ export default function Navigation() {
       >
         <a href="#home" className="flex items-center gap-3" aria-label="Nigus Dawit, back to top">
           <picture>
-            <source srcSet="/img/logo-96.webp" type="image/webp" />
-            <img src="/img/logo-96.png" alt="" width={112} height={96} className="h-8 w-auto" />
+            <source srcSet={asset("img/logo-96.webp")} type="image/webp" />
+            <img src={asset("img/logo-96.png")} alt="" width={112} height={96} className="h-8 w-auto" />
           </picture>
           <span className="hidden font-mono text-micro uppercase text-paper sm:inline">Nigus Dawit</span>
         </a>

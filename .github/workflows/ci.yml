@@ -1,7 +1,7 @@
 name: CI
 
 # Lint, type-check, build and smoke-test every push and pull request.
-# Hosting and deploys are handled by Netlify (see netlify.toml).
+# The live site is published by pages.yml (GitHub Pages).
 on:
   push:
     branches: [main]
