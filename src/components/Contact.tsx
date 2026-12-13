@@ -19,6 +19,12 @@ export default function Contact() {
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     if (data.company) return; // honeypot: bots fill hidden fields
+    // One message every 30 s per visitor, so the form can't be used to flood the inbox.
+    const last = Number(sessionStorage.getItem("contact-sent") || 0);
+    if (Date.now() - last < 30_000) {
+      setStatus({ kind: "error", message: "Message already sent. Give it a moment before sending another." });
+      return;
+    }
     setStatus({ kind: "sending" });
     try {
       // Loaded on demand so the form costs nothing until someone sends a message.
@@ -26,9 +32,15 @@ export default function Contact() {
       await emailjs.send(
         EMAILJS.service,
         EMAILJS.template,
-        { name: data.name, email: data.email, projectType: data.projectType, message: data.message },
+        {
+          name: data.name.trim().slice(0, 100),
+          email: data.email.trim().slice(0, 200),
+          projectType: data.projectType,
+          message: data.message.trim().slice(0, 4000),
+        },
         { publicKey: EMAILJS.publicKey },
       );
+      sessionStorage.setItem("contact-sent", String(Date.now()));
       form.reset();
       setStatus({ kind: "sent", message: "Thanks. Your message is in. I reply within 24 hours." });
     } catch (err) {
@@ -57,13 +69,13 @@ export default function Contact() {
           <div className="mt-12 space-y-6" data-reveal>
             <div>
               <p className="meta mb-1">Email</p>
-              <a href={`mailto:${site.email}`} className="link-underline break-all text-2xl text-paper hover:text-signal md:text-3xl">
+              <a href={`mailto:${site.email}`} className="link-underline inline-block break-all py-1.5 text-2xl text-paper hover:text-signal md:text-3xl">
                 {site.email}
               </a>
             </div>
             <div>
               <p className="meta mb-1">Phone / WhatsApp</p>
-              <a href={site.phoneHref} className="link-underline text-2xl text-paper hover:text-signal md:text-3xl">
+              <a href={site.phoneHref} className="link-underline inline-block py-1.5 text-2xl text-paper hover:text-signal md:text-3xl">
                 {site.phone}
               </a>
             </div>
@@ -93,11 +105,11 @@ export default function Contact() {
             </div>
             <div className="grid gap-3">
               <div className="relative">
-                <input id="name" name="name" required autoComplete="name" placeholder="Your name" className={field} />
+                <input id="name" name="name" required maxLength={100} autoComplete="name" placeholder="Your name" className={field} />
                 <label htmlFor="name" className={label}>Name</label>
               </div>
               <div className="relative">
-                <input id="email" name="email" type="email" required autoComplete="email" placeholder="you@company.com" className={field} />
+                <input id="email" name="email" type="email" required maxLength={200} autoComplete="email" placeholder="you@company.com" className={field} />
                 <label htmlFor="email" className={label}>Email</label>
               </div>
               <div className="relative">
@@ -111,7 +123,7 @@ export default function Contact() {
                 <span aria-hidden className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-paper-dim">↓</span>
               </div>
               <div className="relative">
-                <textarea id="message" name="message" required rows={5} placeholder="Tell me about it" className={`${field} resize-none`} />
+                <textarea id="message" name="message" required minLength={10} maxLength={4000} rows={5} placeholder="Tell me about it" className={`${field} resize-none`} />
                 <label htmlFor="message" className={label}>Message</label>
               </div>
               <div aria-hidden className="absolute -left-[9999px]">
