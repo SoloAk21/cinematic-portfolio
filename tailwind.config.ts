@@ -17,8 +17,8 @@ export default {
       },
       fontFamily: {
         sans: ['"Archivo Variable"', "system-ui", "sans-serif"],
-        serif: ['"Instrument Serif"', "Georgia", "serif"],
-        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+        serif: ['"Instrument Serif"', '"Serif Fallback"', "Georgia", "serif"],
+        mono: ['"JetBrains Mono"', '"Mono Fallback"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       fontSize: {
         "display-xl": ["clamp(4.5rem, 22vw, 15rem)", { lineHeight: "0.82", letterSpacing: "-0.02em" }],
