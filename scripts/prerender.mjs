@@ -15,7 +15,7 @@ if (!template.includes("<!--app-->")) throw new Error("dist/index.html has no <!
 let html = template.replace("<!--app-->", render());
 
 // Inline the stylesheet (about 7 KB gzip) so the first paint does not wait for a CSS request.
-const cssLink = html.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
+const cssLink = html.match(/<link rel="stylesheet"[^>]*href="[^"]*?\/(assets\/[^"]+\.css)"[^>]*>/);
 if (cssLink) {
   const css = await readFile(path.join("dist", cssLink[1]), "utf8");
   html = html.replace(cssLink[0], () => `<style>${css}</style>`);

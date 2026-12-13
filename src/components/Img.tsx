@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import images from "@/data/images.json";
 import type { ImageKey } from "@/data/content";
 
@@ -13,7 +14,7 @@ type Entry = { w: number; h: number; widths: number[]; placeholder: string };
 const manifest = images as Record<ImageKey, Entry>;
 
 const srcset = (name: string, widths: number[], ext: string) =>
-  widths.map((w) => `/img/${name}-${w}.${ext} ${w}w`).join(", ");
+  widths.map((w) => `${asset(`img/${name}-${w}.${ext}`)} ${w}w`).join(", ");
 
 /** Responsive AVIF/WebP picture with a blurred inline placeholder and fixed aspect ratio. */
 export default function Img({ name, alt, sizes, className, priority }: Props) {
@@ -24,7 +25,7 @@ export default function Img({ name, alt, sizes, className, priority }: Props) {
       <source type="image/avif" srcSet={srcset(name, img.widths, "avif")} sizes={sizes} />
       <source type="image/webp" srcSet={srcset(name, img.widths, "webp")} sizes={sizes} />
       <img
-        src={`/img/${name}-${largest}.webp`}
+        src={asset(`img/${name}-${largest}.webp`)}
         alt={alt}
         width={img.w}
         height={img.h}

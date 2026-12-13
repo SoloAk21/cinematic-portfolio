@@ -12,9 +12,17 @@ const preactAliases = [
   { find: /^react$/, replacement: "preact/compat" },
 ];
 
+const base = process.env.BASE_PATH || "/";
+
 export default defineConfig({
+  // GitHub Pages serves the site under /cinematic-portfolio/; Netlify and local builds use the root.
+  base,
   server: { host: "::", port: 8080 },
-  plugins: [react()],
+  plugins: [
+    react(),
+    // Vite does not rewrite the preload's imagesrcset; prefix it with the base path like every other URL.
+    { name: "base-imagesrcset", transformIndexHtml: (html) => html.replace(/(imagesrcset="[^"]*")/g, (m) => m.replace(/\/img\//g, `${base}img/`)) },
+  ],
   resolve: {
     alias: [{ find: "@", replacement: path.resolve(__dirname, "./src") }, ...preactAliases],
   },

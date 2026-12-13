@@ -7,6 +7,7 @@ import { gzipSync } from "node:zlib";
 import path from "node:path";
 
 const DIST = "dist";
+const BASE = process.env.BASE_PATH || "/";
 const JS_BUDGET_GZIP = 60 * 1024;
 const failures = [];
 const check = (ok, msg) => (ok ? console.log(`  ok   ${msg}`) : failures.push(msg));
@@ -18,8 +19,8 @@ for (const id of ["home", "work", "about", "services", "contact"]) {
 }
 check(/<h1[^>]*>/.test(html), "page has one h1");
 check((html.match(/<h1/g) ?? []).length === 1, "exactly one h1");
-check(html.includes('property="og:url" content="https://nigusproduction.netlify.app/"'), "og:url is the live address");
-check(html.includes('og:image" content="https://nigusproduction.netlify.app/og-image.jpg"'), "og:image is absolute");
+check(html.includes('property="og:url" content="https://soloak21.github.io/cinematic-portfolio/"'), "og:url is the live address");
+check(html.includes('og:image" content="https://soloak21.github.io/cinematic-portfolio/og-image.jpg"'), "og:image is absolute");
 check(!/yourdomain\.com/.test(html), "no placeholder domains");
 
 // every local file the HTML references must exist in dist
@@ -27,13 +28,13 @@ const refs = new Set();
 for (const m of html.matchAll(/(?:src|href|srcset|imagesrcset)="([^"]+)"/g)) {
   for (const part of m[1].split(",")) {
     const url = part.trim().split(/\s+/)[0];
-    if (url.startsWith("/") && !url.startsWith("//")) refs.add(url.split("#")[0].split("?")[0]);
+    if (url.startsWith("/") && !url.startsWith("//")) refs.add(url.split("#")[0].split("?")[0].replace(BASE, "/"));
   }
 }
 const missing = [...refs].filter((u) => u !== "/" && !existsSync(path.join(DIST, u)));
 check(missing.length === 0, `all ${refs.size} local references exist${missing.length ? `: missing ${missing.join(", ")}` : ""}`);
 
-for (const f of ["CNAME", "404.html", "robots.txt", "sitemap.xml", "site.webmanifest", "favicon-32.png", "apple-touch-icon.png", "og-image.jpg"]) {
+for (const f of ["404.html", "robots.txt", "sitemap.xml", "site.webmanifest", "favicon-32.png", "apple-touch-icon.png", "og-image.jpg"]) {
   check(existsSync(path.join(DIST, f)), `${f} is shipped`);
 }
 

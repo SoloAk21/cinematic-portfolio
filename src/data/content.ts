@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 // All copy and links for the site live here, so content edits never touch layout code.
 
 export const site = {
@@ -7,7 +8,7 @@ export const site = {
   email: "nigus.production@gmail.com",
   phone: "+251 92 034 8215",
   phoneHref: "tel:+251920348215",
-  url: "https://nigusproduction.netlify.app",
+  url: "https://soloak21.github.io/cinematic-portfolio",
 };
 
 export type Social = { label: string; handle: string; url: string };
@@ -91,7 +92,7 @@ export const projects: Project[] = [
       "A family story set around the furniture they grew up with. A commercial built to honour thirty years of comfort.",
     image: "work-generations",
     video: { platform: "youtube", id: "KUYCEMLSqYg" },
-    pdf: { label: "Read the creative proposal", url: "/generations-proposal.pdf" },
+    pdf: { label: "Read the creative proposal", url: asset("/generations-proposal.pdf") },
   },
   {
     id: "company-profile",
@@ -120,7 +121,7 @@ export const projects: Project[] = [
   },
   {
     id: "melkam-addis-amet",
-    preview: "/previews/melkam-addis-amet.mp4",
+    preview: asset("/previews/melkam-addis-amet.mp4"),
     title: "Melkam Addis Amet",
     client: "New Year greeting",
     category: "Brand films",
@@ -133,7 +134,7 @@ export const projects: Project[] = [
   },
   {
     id: "addis-after-dark",
-    preview: "/previews/addis-after-dark.mp4",
+    preview: asset("/previews/addis-after-dark.mp4"),
     title: "Addis After Dark",
     client: "Personal",
     category: "Cinematic & BTS",
@@ -142,11 +143,11 @@ export const projects: Project[] = [
     role: "Camera · Edit · Grade",
     description: "A night hyperlapse of an Addis Ababa intersection, the city turned to light trails.",
     image: "work-addis-after-dark",
-    video: { platform: "file", id: "/video/addis-after-dark.mp4" },
+    video: { platform: "file", id: asset("/video/addis-after-dark.mp4") },
   },
   {
     id: "enku-ask-chatgpt",
-    preview: "/previews/enku-ask-chatgpt.mp4",
+    preview: asset("/previews/enku-ask-chatgpt.mp4"),
     title: "Ask ChatGPT",
     client: "Enku Coffee",
     category: "Commercials",
@@ -159,7 +160,7 @@ export const projects: Project[] = [
   },
   {
     id: "enku-cupping-experience",
-    preview: "/previews/enku-cupping-experience.mp4",
+    preview: asset("/previews/enku-cupping-experience.mp4"),
     title: "Cupping Experience",
     client: "Enku Coffee",
     category: "Commercials",
@@ -172,7 +173,7 @@ export const projects: Project[] = [
   },
   {
     id: "enku-lab-services",
-    preview: "/previews/enku-lab-services.mp4",
+    preview: asset("/previews/enku-lab-services.mp4"),
     title: "Lab Services",
     client: "Enku Coffee",
     category: "Commercials",
@@ -185,7 +186,7 @@ export const projects: Project[] = [
   },
   {
     id: "gm-workshop",
-    preview: "/previews/gm-workshop.mp4",
+    preview: asset("/previews/gm-workshop.mp4"),
     title: "Yewendoch Eder",
     client: "GM Furniture",
     category: "Commercials",
@@ -194,7 +195,7 @@ export const projects: Project[] = [
     role: "Camera · Edit",
     description: "The workshop crew breaks into a dance routine on the factory floor, ending in the showroom.",
     image: "work-gm-workshop",
-    video: { platform: "file", id: "/video/gm-workshop.mp4" },
+    video: { platform: "file", id: asset("/video/gm-workshop.mp4") },
   },
   {
     id: "showroom-showcase",
@@ -210,7 +211,7 @@ export const projects: Project[] = [
   },
   {
     id: "print-memories",
-    preview: "/previews/print-memories.mp4",
+    preview: asset("/previews/print-memories.mp4"),
     title: "Memories in Print",
     client: "Print studio",
     category: "Commercials",
@@ -223,7 +224,7 @@ export const projects: Project[] = [
   },
   {
     id: "taptap-send",
-    preview: "/previews/taptap-send.mp4",
+    preview: asset("/previews/taptap-send.mp4"),
     title: "Sent in Seconds",
     client: "Taptap Send",
     category: "Commercials",
@@ -236,7 +237,7 @@ export const projects: Project[] = [
   },
   {
     id: "nardi-sales-first",
-    preview: "/previews/nardi-sales-first.mp4",
+    preview: asset("/previews/nardi-sales-first.mp4"),
     title: "Sales First",
     client: "Nardi",
     category: "Motion graphics",
@@ -249,7 +250,7 @@ export const projects: Project[] = [
   },
   {
     id: "eid-mubarak",
-    preview: "/previews/eid-mubarak.mp4",
+    preview: asset("/previews/eid-mubarak.mp4"),
     title: "Eid Mubarak",
     client: "GM Furniture",
     category: "Brand films",
@@ -258,11 +259,11 @@ export const projects: Project[] = [
     role: "Camera · Edit · Grade",
     description: "A studio Eid greeting: flowers, sweets and a sharp suit, timed to land on the brand's festive end card.",
     image: "work-eid-mubarak",
-    video: { platform: "file", id: "/video/eid-mubarak.mp4" },
+    video: { platform: "file", id: asset("/video/eid-mubarak.mp4") },
   },
   {
     id: "cherry-giveaway",
-    preview: "/previews/cherry-giveaway.mp4",
+    preview: asset("/previews/cherry-giveaway.mp4"),
     title: "Your Giveaway Sofa",
     client: "Cherry Sofa · GM Furniture",
     category: "Motion graphics",
@@ -271,11 +272,11 @@ export const projects: Project[] = [
     role: "Motion",
     description: "One sofa, six colourways, cycling to the beat for a social giveaway.",
     image: "work-cherry-giveaway",
-    video: { platform: "file", id: "/video/cherry-giveaway.mp4" },
+    video: { platform: "file", id: asset("/video/cherry-giveaway.mp4") },
   },
   {
     id: "studio-day",
-    preview: "/previews/studio-day.mp4",
+    preview: asset("/previews/studio-day.mp4"),
     title: "Studio Day",
     client: "Behind the scenes",
     category: "Cinematic & BTS",
@@ -284,7 +285,7 @@ export const projects: Project[] = [
     role: "Camera · Lighting",
     description: "Lighting, framing and monitor checks from a full day in the studio.",
     image: "work-studio-day",
-    video: { platform: "file", id: "/video/studio-day.mp4" },
+    video: { platform: "file", id: asset("/video/studio-day.mp4") },
   },
   {
     id: "hadid-who-are-we",
