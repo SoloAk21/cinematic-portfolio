@@ -21,6 +21,27 @@
   src: url("/fonts/jetbrains-mono.woff2") format("woff2");
 }
 
+/* Metric-matched fallbacks: until the web fonts arrive (slow phones), text takes the same width,
+   so lines don't re-wrap and the layout doesn't jump when the real font swaps in.
+   size-adjust values were measured against the real fonts in Chrome. */
+@font-face {
+  font-family: "Archivo Display Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Helvetica Neue Bold");
+  font-weight: 800;
+  size-adjust: 68%;
+}
+@font-face {
+  font-family: "Serif Fallback";
+  font-style: italic;
+  src: local("Georgia Italic"), local("Georgia-Italic"), local("Noto Serif Italic"), local("NotoSerif-Italic");
+  size-adjust: 106.5%;
+}
+@font-face {
+  font-family: "Mono Fallback";
+  src: local("Consolas"), local("Menlo"), local("Roboto Mono"), local("DejaVu Sans Mono");
+  size-adjust: 107.5%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -64,6 +85,7 @@
 @layer components {
   /* Condensed display type: Archivo at its narrowest width */
   .display {
+    font-family: "Archivo Variable", "Archivo Display Fallback", system-ui, sans-serif;
     font-stretch: 62%;
     font-weight: 800;
     text-transform: uppercase;
