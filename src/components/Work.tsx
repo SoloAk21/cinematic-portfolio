@@ -298,7 +298,7 @@ function Card({ project: p, index, featured, onOpen }: { project: Project; index
               <p className="meta">{p.client} · {p.category}</p>
             </div>
             {p.pdf && (
-              <a href={p.pdf.url} target="_blank" rel="noopener" className="mt-2 inline-block py-2.5 font-mono text-micro uppercase text-signal underline-offset-4 hover:underline">
+              <a href={p.pdf.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block py-3 font-mono text-micro uppercase text-signal underline-offset-4 hover:underline">
                 {p.pdf.label} ↗
               </a>
             )}
@@ -361,17 +361,14 @@ export default function Work() {
   const section = useRef<HTMLElement>(null);
   const [open, setOpen] = useState<Project | null>(null);
   const [filter, setFilter] = useState<Filter>("All");
-  // "All" opens on the strongest pieces (full rows, no designs); the rest is one tap away.
-  const [expanded, setExpanded] = useState(false);
-  const curated = filter === "All" && !expanded;
 
   const shown = filter === "All" ? ready : ready.filter((p) => p.category === filter);
-  const films = spread(shown.filter((p) => p.video && p.format === "16:9").slice(0, curated ? 3 : undefined));
+  const films = spread(shown.filter((p) => p.video && p.format === "16:9"));
   const verticals = spread(
-    shown.filter((p) => p.video && p.format !== "16:9").slice(0, curated ? 8 : undefined),
+    shown.filter((p) => p.video && p.format !== "16:9"),
     films.length ? company(films[films.length - 1]) : null,
   );
-  const stills = curated ? [] : spread(shown.filter((p) => !p.video), verticals.length ? company(verticals[verticals.length - 1]) : null);
+  const stills = spread(shown.filter((p) => !p.video), verticals.length ? company(verticals[verticals.length - 1]) : null);
   const showing = films.length + verticals.length + stills.length;
   const labelled = [films, verticals, stills].filter((g) => g.length).length > 1;
 
@@ -395,7 +392,7 @@ export default function Work() {
     // A fully clipped element never reports as visible, so watch each card's list item instead.
     cards.forEach((c) => c.parentElement && io.observe(c.parentElement));
     return () => io.disconnect();
-  }, [filter, expanded]);
+  }, [filter]);
 
   const choose = (f: Filter) => {
     if (f === filter) return;
@@ -446,7 +443,7 @@ export default function Work() {
           </div>
           <p className="meta hidden shrink-0 md:block" aria-live="polite">
             <span className="text-paper-mute">Showing</span>{" "}
-            <span key={`${filter}${expanded}`} className="counter-flip inline-block text-signal">{pad(showing)}</span>{" "}
+            <span key={filter} className="counter-flip inline-block text-signal">{pad(showing)}</span>{" "}
             <span className="text-paper-mute">/ {pad(ready.length)}</span>
           </p>
         </div>
@@ -479,13 +476,6 @@ export default function Work() {
           onOpen={setOpen}
         />
 
-        {curated && (
-          <div className="mt-12 flex justify-center md:mt-16">
-            <button type="button" onClick={() => setExpanded(true)} className="btn-ghost">
-              See all work <span className="text-signal">{pad(ready.length)}</span>
-            </button>
-          </div>
-        )}
       </div>
       <Cursor scope={section} />
       <Player project={open} onClose={() => setOpen(null)} />
